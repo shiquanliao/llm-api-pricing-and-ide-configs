@@ -4,10 +4,10 @@
     "title": "ChipperAI Unified AI API Gateway (451 Audited Models)",
     "version": "2.2.0",
     "summary": "Unified OpenAI, Anthropic Claude, Google Gemini, Image, Video, Audio & RAG API Gateway across 451 audited models.",
-    "description": "## ChipperAI Unified AI API Gateway (`https://chipperai.com`)\n\nOne single API Key (`sk-...`) unlocks **451 live-audited AI models** across **8 protocol families** with transparent **1 USD = ¥7.00 RMB** settlement, zero hidden `CompletionRatio` markups, **7 fault-isolated model-family channels**, and automatic quarantine of all 25 unpriced `$60` fallback-30 traps.\n\n### Base URL Rules (Zero-Pitfall Guide)\n- **OpenAI SDK / Cursor / Cline / Dify / n8n**: `https://chipperai.com/v1`\n- **Anthropic SDK / Claude Code CLI**: `https://chipperai.com` *(NEVER append `/v1`, otherwise requests hit `/v1/v1/messages` 404)*\n- **Google Gemini Native SDK**: `https://chipperai.com/v1beta`\n- **Midjourney / Suno Proxy**: `https://chipperai.com/mj/...` and `https://chipperai.com/suno/...`\n\n### Transparent 1:7 Billing Formula\n- **Token Input (RMB / 1M)** = `2 × ModelRatio × GroupRatio × 7.00`\n- **Token Output (RMB / 1M)** = `2 × ModelRatio × CompletionRatio × GroupRatio × 7.00`\n- **Fixed Per-Call (RMB)** = `ModelPrice × GroupRatio × 7.00` *(prevents runaway video/image/o3 bills)*\n- **Group Multipliers**: `default = 0.25x` (25% of official), `vip = 0.20x` (20%), `svip = 0.15x` (15%)\n\n### Live Resources & Free Zero-Signup Tools\n- Interactive Browser Playground: https://chipperai.com/zh/api-reference/\n- Live 451-Model Pricing Plaza: https://chipperai.com/zh/models/\n- Machine-Readable Pricing Feed (JSON): https://chipperai.com/zh/pricing-feed.json\n- Free Tools: [Cost Calculator](https://chipperai.com/tools/cost-calculator/) | [Inflation Checker](https://chipperai.com/tools/inflation-checker/) | [IDE Config Generator](https://chipperai.com/tools/config-generator/)",
+    "description": "## ChipperAI Unified AI API Gateway (`https://chipperai.com`)\n\nOne single API Key (`sk-...`) unlocks **451 live-audited AI models** across **8 protocol families** with transparent **1 USD = ¥7.00 RMB** settlement, zero hidden `CompletionRatio` markups, **7 fault-isolated model-family channels**, and automatic quarantine of all 25 unpriced `$60` fallback-30 traps.\n\n### Base URL Rules (Zero-Pitfall Guide)\n- **OpenAI SDK / Cursor / Cline / Dify / n8n**: `https://chipperai.com/v1`\n- **Anthropic SDK / Claude Code CLI**: `https://chipperai.com` *(NEVER append `/v1`, otherwise requests hit `/v1/v1/messages` 404)*\n- **Google Gemini Native SDK**: `https://chipperai.com/v1beta`\n- **Midjourney / Suno Proxy**: `https://chipperai.com/mj/...` and `https://chipperai.com/suno/...`\n\n### Transparent 1:7 Billing Formula\n- **Token Input (RMB / 1M)** = `2 × ModelRatio × GroupRatio × 7.00`\n- **Token Output (RMB / 1M)** = `2 × ModelRatio × CompletionRatio × GroupRatio × 7.00`\n- **Fixed Per-Call (RMB)** = `ModelPrice × GroupRatio × 7.00` *(prevents runaway video/image/o3 bills)*\n- **Group Multipliers**: `default = 0.25x` (25% of official), `vip = 0.20x` (20%), `svip = 0.15x` (15%)\n\n### Live Resources & Free Zero-Signup Tools\n- Interactive Browser Playground: https://chipperai.com/en/api-reference/\n- Live 451-Model Pricing Plaza: https://chipperai.com/en/models/\n- Machine-Readable Pricing Feed (JSON): https://chipperai.com/zh/pricing-feed.json\n- Free Tools: [Cost Calculator](https://chipperai.com/tools/cost-calculator/) | [Inflation Checker](https://chipperai.com/tools/inflation-checker/) | [IDE Config Generator](https://chipperai.com/tools/config-generator/)",
     "contact": {
       "name": "ChipperAI Developer Docs",
-      "url": "https://chipperai.com/zh/api-reference/"
+      "url": "https://chipperai.com/en/api-reference/"
     }
   },
   "servers": [
@@ -34,7 +34,7 @@
       "description": "Text-to-image, editing, variations (GPT-Image 1/2, Flux Pro/Kontext, DALL-E 3, Nano Banana 2, Seedream v4, Ideogram) plus full Midjourney proxy tasks."
     },
     {
-      "name": "05. Video Generation (Veo / Sora / Kling)",
+      "name": "05. Video Generation (Veo, Sora & Kling)",
       "description": "Async & unified video generation (Veo 3.1, Sora 2, Kling, Runway, Luma, Vidu, Pika) with strict fixed ModelPrice protection."
     },
     {
@@ -2081,7 +2081,7 @@
     "/v1/videos": {
       "post": {
         "tags": [
-          "05. Video Generation (Veo / Sora / Kling)"
+          "05. Video Generation (Veo, Sora & Kling)"
         ],
         "operationId": "createVideoTask",
         "summary": "Create Async Video Generation Task (OpenAI Video Standard — Veo 3.1 / Sora 2 / Kling / Runway)",
@@ -2174,7 +2174,7 @@
     "/v1/videos/{video_id}": {
       "get": {
         "tags": [
-          "05. Video Generation (Veo / Sora / Kling)"
+          "05. Video Generation (Veo, Sora & Kling)"
         ],
         "operationId": "getVideoTask",
         "summary": "Retrieve Video Task Status & Download URL",
@@ -2219,7 +2219,7 @@
     "/v1/video/generations": {
       "post": {
         "tags": [
-          "05. Video Generation (Veo / Sora / Kling)"
+          "05. Video Generation (Veo, Sora & Kling)"
         ],
         "operationId": "createUnifiedVideoGeneration",
         "summary": "Unified Video Generations (Text-to-Video & Image-to-Video)",
