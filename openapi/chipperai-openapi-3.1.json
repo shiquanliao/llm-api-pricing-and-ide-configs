@@ -1,0 +1,3103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ChipperAI Unified AI API Gateway (451 Audited Models)",
+    "version": "2.2.0",
+    "summary": "Unified OpenAI, Anthropic Claude, Google Gemini, Image, Video, Audio & RAG API Gateway across 451 audited models.",
+    "description": "## ChipperAI Unified AI API Gateway (`https://chipperai.com`)\n\nOne single API Key (`sk-...`) unlocks **451 live-audited AI models** across **8 protocol families** with transparent **1 USD = ¥7.00 RMB** settlement, zero hidden `CompletionRatio` markups, **7 fault-isolated model-family channels**, and automatic quarantine of all 25 unpriced `$60` fallback-30 traps.\n\n### Base URL Rules (Zero-Pitfall Guide)\n- **OpenAI SDK / Cursor / Cline / Dify / n8n**: `https://chipperai.com/v1`\n- **Anthropic SDK / Claude Code CLI**: `https://chipperai.com` *(NEVER append `/v1`, otherwise requests hit `/v1/v1/messages` 404)*\n- **Google Gemini Native SDK**: `https://chipperai.com/v1beta`\n- **Midjourney / Suno Proxy**: `https://chipperai.com/mj/...` and `https://chipperai.com/suno/...`\n\n### Transparent 1:7 Billing Formula\n- **Token Input (RMB / 1M)** = `2 × ModelRatio × GroupRatio × 7.00`\n- **Token Output (RMB / 1M)** = `2 × ModelRatio × CompletionRatio × GroupRatio × 7.00`\n- **Fixed Per-Call (RMB)** = `ModelPrice × GroupRatio × 7.00` *(prevents runaway video/image/o3 bills)*\n- **Group Multipliers**: `default = 0.25x` (25% of official), `vip = 0.20x` (20%), `svip = 0.15x` (15%)\n\n### Live Resources & Free Zero-Signup Tools\n- Interactive Browser Playground: https://chipperai.com/zh/api-reference/\n- Live 451-Model Pricing Plaza: https://chipperai.com/zh/models/\n- Machine-Readable Pricing Feed (JSON): https://chipperai.com/zh/pricing-feed.json\n- Free Tools: [Cost Calculator](https://chipperai.com/tools/cost-calculator/) | [Inflation Checker](https://chipperai.com/tools/inflation-checker/) | [IDE Config Generator](https://chipperai.com/tools/config-generator/)",
+    "contact": {
+      "name": "ChipperAI Developer Docs",
+      "url": "https://chipperai.com/zh/api-reference/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://chipperai.com",
+      "description": "ChipperAI Production Edge Gateway (Cloudflare + Caddy Zero-Buffer SSE)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "01. OpenAI Chat & Responses",
+      "description": "Standard OpenAI Chat Completions (SSE streaming, vision, tool calling, JSON mode), Responses API, legacy Completions, and Files API across all 451 models."
+    },
+    {
+      "name": "02. Anthropic Claude Native",
+      "description": "Native Anthropic Messages wire protocol for Claude Code CLI, Prompt Caching (90% cache read savings), Extended Thinking, and native Tool Use."
+    },
+    {
+      "name": "03. Google Gemini Native",
+      "description": "Native Google Gemini v1beta endpoints (:generateContent, :streamGenerateContent, :embedContent, model list) supporting x-goog-api-key and Bearer auth."
+    },
+    {
+      "name": "04. Image Generation & Midjourney",
+      "description": "Text-to-image, editing, variations (GPT-Image 1/2, Flux Pro/Kontext, DALL-E 3, Nano Banana 2, Seedream v4, Ideogram) plus full Midjourney proxy tasks."
+    },
+    {
+      "name": "05. Video Generation (Veo / Sora / Kling)",
+      "description": "Async & unified video generation (Veo 3.1, Sora 2, Kling, Runway, Luma, Vidu, Pika) with strict fixed ModelPrice protection."
+    },
+    {
+      "name": "06. Audio, Speech & Music",
+      "description": "OpenAI TTS speech synthesis (tts-1-hd), Whisper ASR transcription & translation (whisper-1), and Suno AI music generation & task polling."
+    },
+    {
+      "name": "07. Embeddings, Rerank & Safety",
+      "description": "RAG pipeline primitives: text-embedding-3-large/small vector embeddings, cross-encoder document reranking, and content safety moderations."
+    },
+    {
+      "name": "08. Models, Billing & Gateway",
+      "description": "Live audited model directory (auto-detecting OpenAI/Anthropic headers), API key quota & usage billing endpoints, and public gateway health."
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "sk-... API Key",
+        "description": "Standard Authorization: Bearer sk-your-chipperai-key header."
+      },
+      "AnthropicApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Native Anthropic SDK / Claude Code API key header (pair with anthropic-version: 2023-06-01)."
+      },
+      "GeminiApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-goog-api-key",
+        "description": "Native Google Gemini SDK header (or pass ?key=sk-... / Authorization: Bearer)."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "Invalid API key or insufficient quota"
+              },
+              "type": {
+                "type": "string",
+                "example": "invalid_request_error"
+              },
+              "code": {
+                "type": "string",
+                "example": "invalid_api_key"
+              }
+            }
+          }
+        }
+      },
+      "UsageObject": {
+        "type": "object",
+        "properties": {
+          "prompt_tokens": {
+            "type": "integer",
+            "example": 24
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "example": 18
+          },
+          "total_tokens": {
+            "type": "integer",
+            "example": 42
+          },
+          "prompt_tokens_details": {
+            "type": "object",
+            "properties": {
+              "cached_tokens": {
+                "type": "integer",
+                "example": 0
+              }
+            }
+          }
+        }
+      },
+      "ChatCompletionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "chatcmpl-chipperai-9f8a1b"
+          },
+          "object": {
+            "type": "string",
+            "example": "chat.completion"
+          },
+          "created": {
+            "type": "integer",
+            "example": 1797350000
+          },
+          "model": {
+            "type": "string",
+            "example": "claude-sonnet-4-6"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "example": 0
+                },
+                "message": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "example": "assistant"
+                    },
+                    "content": {
+                      "type": "string",
+                      "example": "ChipperAI OK"
+                    },
+                    "reasoning_content": {
+                      "type": "string",
+                      "description": "Present on reasoning models such as deepseek-r1 / o3."
+                    }
+                  }
+                },
+                "finish_reason": {
+                  "type": "string",
+                  "example": "stop"
+                }
+              }
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/UsageObject"
+          }
+        }
+      },
+      "AnthropicMessageResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "msg_01ChipperAI9f8a"
+          },
+          "type": {
+            "type": "string",
+            "example": "message"
+          },
+          "role": {
+            "type": "string",
+            "example": "assistant"
+          },
+          "model": {
+            "type": "string",
+            "example": "claude-sonnet-4-6"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "text"
+                },
+                "text": {
+                  "type": "string",
+                  "example": "OK"
+                }
+              }
+            }
+          },
+          "stop_reason": {
+            "type": "string",
+            "example": "end_turn"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "input_tokens": {
+                "type": "integer",
+                "example": 18
+              },
+              "output_tokens": {
+                "type": "integer",
+                "example": 6
+              },
+              "cache_creation_input_tokens": {
+                "type": "integer",
+                "example": 0
+              },
+              "cache_read_input_tokens": {
+                "type": "integer",
+                "example": 0
+              }
+            }
+          }
+        }
+      },
+      "VideoTaskResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "video_67a9f10bc4"
+          },
+          "object": {
+            "type": "string",
+            "example": "video"
+          },
+          "model": {
+            "type": "string",
+            "example": "veo3.1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "in_progress",
+              "completed",
+              "failed"
+            ],
+            "example": "completed"
+          },
+          "progress": {
+            "type": "integer",
+            "example": 100
+          },
+          "video_url": {
+            "type": "string",
+            "example": "https://cdn.example.com/generated/veo31-clip.mp4"
+          }
+        }
+      },
+      "MidjourneyTaskResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 1
+          },
+          "description": {
+            "type": "string",
+            "example": "Submit success"
+          },
+          "result": {
+            "type": "string",
+            "example": "1797351234567890"
+          }
+        }
+      },
+      "ModelObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "claude-sonnet-4-6"
+          },
+          "object": {
+            "type": "string",
+            "example": "model"
+          },
+          "created": {
+            "type": "integer",
+            "example": 1797350000
+          },
+          "owned_by": {
+            "type": "string",
+            "example": "anthropic"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequestError": {
+        "description": "400 Bad Request — malformed JSON, unsupported parameter, or invalid model ID.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "UnauthorizedError": {
+        "description": "401 Unauthorized — missing/invalid API Key or wrong auth header.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimitError": {
+        "description": "429 Too Many Requests — upstream burst limit or depleted token quota; switch to another isolated channel family on the same key.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "BadGatewayError": {
+        "description": "502 Bad Gateway — upstream transient error; safely retry with exponential backoff.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/chat/completions": {
+      "post": {
+        "tags": [
+          "01. OpenAI Chat & Responses"
+        ],
+        "operationId": "createChatCompletion",
+        "summary": "Create Chat Completion (Text, SSE Stream, Vision, Tools & JSON Mode)",
+        "description": "Unified OpenAI-compatible chat endpoint covering all **451 audited models** (Claude, GPT-5.x, Gemini 4, DeepSeek, Grok, Qwen, plus chat-mode image/video models like `gpt-4o-image`, `nano-banana-2`, `veo3.1`, `sora-2`). Enforces Caddy `flush_interval -1` zero-buffer SSE streaming and 600s read timeouts. Full pricing table: https://chipperai.com/zh/models/.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "messages"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "claude-sonnet-4-6",
+                    "enum": [
+                      "claude-sonnet-4-6",
+                      "claude-opus-5-5",
+                      "claude-3-5-haiku-latest",
+                      "gpt-5.4",
+                      "gpt-5",
+                      "gpt-5-mini",
+                      "gpt-4o",
+                      "o3",
+                      "o4-mini",
+                      "gemini-4-argon",
+                      "gemini-2.5-pro",
+                      "gemini-2.5-flash",
+                      "deepseek-v4-pro",
+                      "deepseek-r1",
+                      "deepseek-reasoner",
+                      "grok-4",
+                      "grok-3",
+                      "qwen3-coder-480b-a35b-instruct",
+                      "kimi-k2-instruct",
+                      "Doubao-1.5-lite-32k",
+                      "Doubao-1.5-pro-256k",
+                      "Doubao-1.5-pro-32k",
+                      "Doubao-1.5-vision-pro-32k",
+                      "ERNIE-Bot",
+                      "ERNIE-Bot-4",
+                      "ERNIE-Bot-turbo",
+                      "advanced-voice",
+                      "avatar",
+                      "chatgpt-4o-latest",
+                      "claude-1-100k",
+                      "claude-2",
+                      "claude-3-5-haiku-20241022",
+                      "claude-3-5-sonnet-20240620",
+                      "claude-3-5-sonnet-20241022",
+                      "claude-3-5-sonnet-all",
+                      "claude-3-5-sonnet-coder",
+                      "claude-3-5-sonnet-thinking-all",
+                      "claude-3-7-sonnet-20250219",
+                      "claude-3-7-sonnet-20250219-thinking",
+                      "claude-3-7-sonnet-all",
+                      "claude-3-7-sonnet-thinking",
+                      "claude-3-7-sonnet-thinking-all",
+                      "claude-3-haiku-20240307",
+                      "claude-3-haiku-20241022",
+                      "claude-3-haiku-all",
+                      "claude-3-opus-20240229",
+                      "claude-3-sonnet-20240229",
+                      "claude-3-sonnet-all",
+                      "claude-4-sonnet",
+                      "claude-haiku-4-5-20251001",
+                      "claude-haiku-4-5-20251001-thinking",
+                      "claude-opus-4",
+                      "claude-opus-4-1",
+                      "claude-opus-4-1-20250805",
+                      "claude-opus-4-1-20250805-thinking",
+                      "claude-opus-4-1-all",
+                      "claude-opus-4-1-thinking",
+                      "claude-opus-4-1-thinking-all",
+                      "claude-opus-4-20250514",
+                      "claude-opus-4-20250514-thinking"
+                    ]
+                  },
+                  "messages": {
+                    "type": "array",
+                    "description": "Conversation history. `content` may be a string or an array of text + `image_url` multimodal parts.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "content"
+                      ],
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "system",
+                            "developer",
+                            "user",
+                            "assistant",
+                            "tool"
+                          ],
+                          "example": "user"
+                        },
+                        "content": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            }
+                          ],
+                          "example": "Reply with exactly: ChipperAI OK"
+                        }
+                      }
+                    }
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Stream tokens via Server-Sent Events (text/event-stream)."
+                  },
+                  "stream_options": {
+                    "type": "object",
+                    "properties": {
+                      "include_usage": {
+                        "type": "boolean",
+                        "example": true
+                      }
+                    }
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2,
+                    "example": 0.7
+                  },
+                  "top_p": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 1.0
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "example": 1024
+                  },
+                  "max_completion_tokens": {
+                    "type": "integer",
+                    "description": "Preferred output token cap for GPT-5.x / o-series reasoning models."
+                  },
+                  "reasoning_effort": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "description": "Reasoning depth for o3 / o4-mini / GPT-5.x models."
+                  },
+                  "response_format": {
+                    "type": "object",
+                    "description": "Structured output: `{\"type\": \"json_object\"}` or `{\"type\": \"json_schema\", ...}`."
+                  },
+                  "tools": {
+                    "type": "array",
+                    "description": "OpenAI function-calling tool definitions.",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "tool_choice": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object"
+                      }
+                    ],
+                    "example": "auto"
+                  },
+                  "stop": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "user": {
+                    "type": "string",
+                    "description": "Optional end-user identifier for audit & abuse monitoring."
+                  }
+                }
+              },
+              "examples": {
+                "standard_chat": {
+                  "summary": "Basic Chat (Claude Sonnet 4.6)",
+                  "value": {
+                    "model": "claude-sonnet-4-6",
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "You are a concise senior engineer."
+                      },
+                      {
+                        "role": "user",
+                        "content": "Reply with exactly: ChipperAI OK"
+                      }
+                    ],
+                    "max_tokens": 128,
+                    "stream": false
+                  }
+                },
+                "streaming_tools": {
+                  "summary": "SSE Stream + Tool Calling (GPT-5.4)",
+                  "value": {
+                    "model": "gpt-5.4",
+                    "stream": true,
+                    "stream_options": {
+                      "include_usage": true
+                    },
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "Check real-time weather in Singapore"
+                      }
+                    ],
+                    "tools": [
+                      {
+                        "type": "function",
+                        "function": {
+                          "name": "get_weather",
+                          "description": "Get city weather",
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "city": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "city"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "multimodal_vision": {
+                  "summary": "Multimodal Vision (GPT-4o / Gemini 4)",
+                  "value": {
+                    "model": "gemini-4-argon",
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Extract the architecture diagram labels in JSON."
+                          },
+                          {
+                            "type": "image_url",
+                            "image_url": {
+                              "url": "https://chipperai.com/zh/og/chipperai-og.png"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reasoning_deepseek": {
+                  "summary": "Deep Reasoning (DeepSeek R1 / V4 Pro)",
+                  "value": {
+                    "model": "deepseek-v4-pro",
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "Prove that transparent 1:7 group billing eliminates hidden CompletionRatio drift."
+                      }
+                    ],
+                    "max_tokens": 2048
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Chat completion JSON response (or SSE stream when `stream=true`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/responses": {
+      "post": {
+        "tags": [
+          "01. OpenAI Chat & Responses"
+        ],
+        "operationId": "createResponse",
+        "summary": "OpenAI Responses API (Stateful Reasoning & Tools)",
+        "description": "Next-generation OpenAI Responses endpoint for GPT-5.x, o3, and o4-mini supporting multi-turn `previous_response_id`, built-in tools, and structured `text` outputs.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "gpt-5.4",
+                    "enum": [
+                      "gpt-5.4",
+                      "gpt-5",
+                      "gpt-5-mini",
+                      "o3",
+                      "o4-mini",
+                      "gpt-4o"
+                    ]
+                  },
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    ],
+                    "example": "Summarize transparent 1:7 AI API billing in one sentence."
+                  },
+                  "instructions": {
+                    "type": "string",
+                    "example": "Be concise and cite exact formulas."
+                  },
+                  "previous_response_id": {
+                    "type": "string",
+                    "description": "Optional response ID to continue stateful multi-turn reasoning."
+                  },
+                  "max_output_tokens": {
+                    "type": "integer",
+                    "example": 512
+                  },
+                  "reasoning": {
+                    "type": "object",
+                    "properties": {
+                      "effort": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "example": "medium"
+                      }
+                    }
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Responses API structured output object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "resp_01ChipperAI"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "response"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "completed"
+                    },
+                    "model": {
+                      "type": "string",
+                      "example": "gpt-5.4"
+                    },
+                    "output": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "usage": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/completions": {
+      "post": {
+        "tags": [
+          "01. OpenAI Chat & Responses"
+        ],
+        "operationId": "createLegacyCompletion",
+        "summary": "Legacy Text Completions (`gpt-3.5-turbo-instruct`)",
+        "description": "Prompt-completion endpoint for legacy integrations and fill-in-the-middle (FIM) workflows.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "gpt-3.5-turbo-instruct"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "def fibonacci(n: int) -> int:\n"
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "example": 128
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "example": 0.2
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Text completion response"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "tags": [
+          "01. OpenAI Chat & Responses"
+        ],
+        "operationId": "uploadFile",
+        "summary": "Upload File (Documents / Datasets / Vision Inputs)",
+        "description": "Upload a file (`multipart/form-data`) for reuse across Assistants, Responses, or batch pipelines.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "assistants",
+                      "user_data",
+                      "vision",
+                      "fine-tune"
+                    ],
+                    "example": "user_data"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Uploaded file object with `id`"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "01. OpenAI Chat & Responses"
+        ],
+        "operationId": "listFiles",
+        "summary": "List Uploaded Files",
+        "description": "Returns metadata for files uploaded under the current API key.",
+        "responses": {
+          "200": {
+            "description": "List of file objects"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/messages": {
+      "post": {
+        "tags": [
+          "02. Anthropic Claude Native"
+        ],
+        "operationId": "createAnthropicMessage",
+        "summary": "Anthropic Native Messages API (Claude Code, Prompt Caching & Extended Thinking)",
+        "security": [
+          {
+            "AnthropicApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Native Anthropic wire format preserving **Prompt Caching** (`cache_control: {\"type\": \"ephemeral\"}`), **Extended Thinking** (`thinking: {\"type\": \"enabled\", \"budget_tokens\": 4096}`), multimodal vision, and full **Claude Code CLI** compatibility.\n\n> **CRITICAL**: Set `ANTHROPIC_BASE_URL=https://chipperai.com` (**WITHOUT** `/v1`). The Anthropic SDK appends `/v1/messages` automatically.",
+        "parameters": [
+          {
+            "name": "anthropic-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2023-06-01"
+            },
+            "description": "Anthropic protocol version header (recommended: `2023-06-01`)."
+          },
+          {
+            "name": "anthropic-beta",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "prompt-caching-2024-07-31"
+            },
+            "description": "Optional beta feature flags (Prompt Caching, extended context, interleaved thinking)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "max_tokens",
+                  "messages"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "claude-sonnet-4-6",
+                    "enum": [
+                      "claude-sonnet-4-6",
+                      "claude-opus-5-5",
+                      "claude-opus-4-5-20251101-thinking",
+                      "claude-4-sonnet",
+                      "claude-3-5-sonnet-20241022",
+                      "claude-3-5-haiku-latest"
+                    ]
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "example": 2048
+                  },
+                  "system": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    ],
+                    "description": "System prompt string or structured blocks with `cache_control`."
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "content"
+                      ],
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "assistant"
+                          ],
+                          "example": "user"
+                        },
+                        "content": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object"
+                              }
+                            }
+                          ],
+                          "example": "Reply with OK"
+                        }
+                      }
+                    }
+                  },
+                  "thinking": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "enabled",
+                          "disabled"
+                        ],
+                        "example": "enabled"
+                      },
+                      "budget_tokens": {
+                        "type": "integer",
+                        "example": 4096
+                      }
+                    }
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "example": 0.7
+                  }
+                }
+              },
+              "examples": {
+                "claude_code_basic": {
+                  "summary": "Claude Code Standard Call",
+                  "value": {
+                    "model": "claude-sonnet-4-6",
+                    "max_tokens": 1024,
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "Refactor this FastAPI dependency for async connection pooling."
+                      }
+                    ]
+                  }
+                },
+                "prompt_caching": {
+                  "summary": "Prompt Caching (Up to 90% Input Cost Reduction)",
+                  "value": {
+                    "model": "claude-sonnet-4-6",
+                    "max_tokens": 1024,
+                    "system": [
+                      {
+                        "type": "text",
+                        "text": "You are reviewing a 20k-token repository spec...",
+                        "cache_control": {
+                          "type": "ephemeral"
+                        }
+                      }
+                    ],
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "List all unguarded SQL queries."
+                      }
+                    ]
+                  }
+                },
+                "extended_thinking": {
+                  "summary": "Extended Thinking (Deep Architecture Analysis)",
+                  "value": {
+                    "model": "claude-opus-5-5",
+                    "max_tokens": 8192,
+                    "thinking": {
+                      "type": "enabled",
+                      "budget_tokens": 4096
+                    },
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "Design a zero-downtime PostgreSQL 16 migration plan."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Native Anthropic message object (or SSE event stream when `stream=true`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnthropicMessageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1beta/models/{model}:generateContent": {
+      "post": {
+        "tags": [
+          "03. Google Gemini Native"
+        ],
+        "operationId": "geminiGenerateContent",
+        "summary": "Gemini Native Generate Content (Text, Multimodal & Structured JSON)",
+        "security": [
+          {
+            "GeminiApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Native Google Gemini REST protocol compatible with `@google/genai` and `google-genai` Python SDKs. Supports 1M+ token context windows, image/audio/video inline parts, Google Search grounding, and `responseMimeType: application/json`.",
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gemini-4-argon",
+                "gemini-2.5-pro",
+                "gemini-2.5-flash",
+                "gemini-2.0-flash"
+              ],
+              "default": "gemini-4-argon"
+            },
+            "description": "Gemini model ID (e.g., `gemini-4-argon`, `gemini-2.5-pro`, `gemini-2.5-flash`)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contents"
+                ],
+                "properties": {
+                  "contents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "example": "user"
+                        },
+                        "parts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string",
+                                "example": "Explain Gemini 4 native API advantages."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "systemInstruction": {
+                    "type": "object"
+                  },
+                  "generationConfig": {
+                    "type": "object",
+                    "properties": {
+                      "temperature": {
+                        "type": "number",
+                        "example": 0.7
+                      },
+                      "maxOutputTokens": {
+                        "type": "integer",
+                        "example": 2048
+                      },
+                      "responseMimeType": {
+                        "type": "string",
+                        "example": "text/plain"
+                      }
+                    }
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Gemini `candidates` + `usageMetadata` JSON response"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1beta/models/{model}:streamGenerateContent": {
+      "post": {
+        "tags": [
+          "03. Google Gemini Native"
+        ],
+        "operationId": "geminiStreamGenerateContent",
+        "summary": "Gemini Native Stream Generate Content (Zero-Buffer SSE)",
+        "security": [
+          {
+            "GeminiApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Streams incremental Gemini response chunks via Server-Sent Events when `alt=sse` is supplied.",
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "gemini-4-argon",
+                "gemini-2.5-pro",
+                "gemini-2.5-flash",
+                "gemini-2.0-flash"
+              ],
+              "default": "gemini-2.5-flash"
+            }
+          },
+          {
+            "name": "alt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "sse"
+            },
+            "description": "Set `alt=sse` for standard Server-Sent Events framing."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contents"
+                ],
+                "properties": {
+                  "contents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "example": {
+                        "role": "user",
+                        "parts": [
+                          {
+                            "text": "Write a Go SSE proxy snippet."
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Streaming Gemini SSE chunks"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1beta/models/{model}:embedContent": {
+      "post": {
+        "tags": [
+          "03. Google Gemini Native"
+        ],
+        "operationId": "geminiEmbedContent",
+        "summary": "Gemini Native Embed Content",
+        "security": [
+          {
+            "GeminiApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Generate dense vector embeddings using Gemini native `:embedContent` format.",
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "text-embedding-004"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "content"
+                ],
+                "properties": {
+                  "content": {
+                    "type": "object",
+                    "example": {
+                      "parts": [
+                        {
+                          "text": "ChipperAI 1:7 transparent gateway"
+                        }
+                      ]
+                    }
+                  },
+                  "taskType": {
+                    "type": "string",
+                    "enum": [
+                      "RETRIEVAL_DOCUMENT",
+                      "RETRIEVAL_QUERY",
+                      "SEMANTIC_SIMILARITY"
+                    ],
+                    "example": "RETRIEVAL_QUERY"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Embedding float vector response"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1beta/models": {
+      "get": {
+        "tags": [
+          "03. Google Gemini Native"
+        ],
+        "operationId": "listGeminiModels",
+        "summary": "List Gemini Native Models",
+        "security": [
+          {
+            "GeminiApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "description": "Returns active models formatted in Google Gemini v1beta model-list schema.",
+        "responses": {
+          "200": {
+            "description": "Gemini models array"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/images/generations": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "createImageGeneration",
+        "summary": "Text-to-Image Generation (GPT-Image, Flux, DALL-E 3, Nano Banana 2, Seedream)",
+        "description": "OpenAI-compatible image generation across fixed per-call audited models (`gpt-image-1`, `gpt-image-2`, `dall-e-3`, `flux-pro`, `flux-kontext-max`, `nano-banana-2`, `seedream-v4`, `sd3.5-large`, `ideogram`). Chat-native image models (`gpt-4o-image`, `mj-chat`) can also be invoked via `POST /v1/chat/completions`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "gpt-image-1",
+                    "enum": [
+                      "gpt-image-1",
+                      "gpt-image-2",
+                      "dall-e-3",
+                      "dall-e-2",
+                      "flux-pro",
+                      "flux-kontext-max",
+                      "nano-banana-2",
+                      "seedream-v4",
+                      "sd3.5-large",
+                      "ideogram"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "A sleek minimalist dark-mode developer workstation with glowing holographic API metrics, studio lighting"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4,
+                    "default": 1
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "1024x1024",
+                      "1536x1024",
+                      "1024x1536",
+                      "1792x1024",
+                      "1024x1792"
+                    ],
+                    "default": "1024x1024"
+                  },
+                  "quality": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "standard",
+                      "hd",
+                      "high",
+                      "medium"
+                    ],
+                    "default": "high"
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "url",
+                      "b64_json"
+                    ],
+                    "default": "url"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated image URLs or base64 payloads.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "integer",
+                      "example": 1797350000
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string"
+                          },
+                          "revised_prompt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/images/edits": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "createImageEdit",
+        "summary": "Image Editing & Inpainting (`multipart/form-data`)",
+        "description": "Edit, restyle, or inpaint an existing image using `gpt-image-1`, `flux-kontext-max`, or `dall-e-2`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "image",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "default": "gpt-image-1"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "mask": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Optional transparent PNG mask area to edit."
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "Replace background with a futuristic Singapore skyline at dusk"
+                  },
+                  "size": {
+                    "type": "string",
+                    "default": "1024x1024"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Edited image output"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/images/variations": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "createImageVariation",
+        "summary": "Create Image Variations (`dall-e-2`)",
+        "description": "Generate stylistic variations of an uploaded square PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "image"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "default": "dall-e-2"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "default": 1
+                  },
+                  "size": {
+                    "type": "string",
+                    "default": "1024x1024"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Image variation results"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/mj/submit/imagine": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "mjSubmitImagine",
+        "summary": "Midjourney Imagine (Submit Text/Image-to-Image Job)",
+        "description": "Submit an asynchronous Midjourney generation task via New API's built-in Midjourney proxy router. Poll result via `GET /mj/task/{id}/fetch`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "botType": {
+                    "type": "string",
+                    "enum": [
+                      "MID_JOURNEY",
+                      "NIJI_JOURNEY"
+                    ],
+                    "default": "MID_JOURNEY"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "cyberpunk data center glowing indigo and emerald, ultra detailed --ar 16:9 --v 6.1"
+                  },
+                  "base64Array": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional base64 reference images for img2img."
+                  },
+                  "notifyHook": {
+                    "type": "string",
+                    "description": "Optional webhook URL for completion callback."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "Custom client correlation token."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task accepted with task ID in `result`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MidjourneyTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/mj/submit/action": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "mjSubmitAction",
+        "summary": "Midjourney Action (Upscale U1–U4 / Variation V1–V4 / Reroll)",
+        "description": "Trigger interactive Midjourney button actions returned in `buttons[].customId` from `GET /mj/task/{id}/fetch`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "taskId",
+                  "customId"
+                ],
+                "properties": {
+                  "taskId": {
+                    "type": "string",
+                    "example": "1797351234567890"
+                  },
+                  "customId": {
+                    "type": "string",
+                    "example": "MJ::JOB::upsample::1::a1b2c3d4"
+                  },
+                  "notifyHook": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Action task ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MidjourneyTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/mj/submit/blend": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "mjSubmitBlend",
+        "summary": "Midjourney Blend (Fuse 2–5 Images)",
+        "description": "Blend 2 to 5 base64-encoded images into a cohesive Midjourney composition.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "base64Array"
+                ],
+                "properties": {
+                  "base64Array": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dimensions": {
+                    "type": "string",
+                    "enum": [
+                      "PORTRAIT",
+                      "SQUARE",
+                      "LANDSCAPE"
+                    ],
+                    "default": "SQUARE"
+                  },
+                  "notifyHook": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Blend task ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MidjourneyTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/mj/submit/describe": {
+      "post": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "mjSubmitDescribe",
+        "summary": "Midjourney Describe (Reverse-Engineer Image Prompt)",
+        "description": "Analyze an image and return four Midjourney-style descriptive prompts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "base64"
+                ],
+                "properties": {
+                  "base64": {
+                    "type": "string",
+                    "description": "Data URI `data:image/png;base64,...`"
+                  },
+                  "notifyHook": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Describe task ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MidjourneyTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/mj/task/{id}/fetch": {
+      "get": {
+        "tags": [
+          "04. Image Generation & Midjourney"
+        ],
+        "operationId": "mjFetchTask",
+        "summary": "Fetch Midjourney Task Progress & Output Image URL",
+        "description": "Poll generation progress (`0%`–`100%`), final `imageUrl`, and actionable `buttons` list.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "1797351234567890"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Midjourney task status, progress, `imageUrl`, and `buttons`"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "tags": [
+          "05. Video Generation (Veo / Sora / Kling)"
+        ],
+        "operationId": "createVideoTask",
+        "summary": "Create Async Video Generation Task (OpenAI Video Standard — Veo 3.1 / Sora 2 / Kling / Runway)",
+        "description": "Standard async video generation endpoint supporting **Veo 3.1** (`veo3.1`, `veo3.1-4k`, `veo3.1-pro`), **Sora 2** (`sora-2`, `sora-2-pro`), **Kling** (`kling-video-pro-10s`), **Runway**, **Luma**, **Vidu**, and **Pika**. All video models enforce strict fixed per-call `ModelPrice` caps so bills never spiral. *(Tip: GPT-GOD chat-mode video wrappers also work via `POST /v1/chat/completions` with `stream: true`.)*",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "veo3.1",
+                    "enum": [
+                      "veo3.1",
+                      "veo3.1-4k",
+                      "veo3.1-pro",
+                      "sora-2",
+                      "sora-2-pro",
+                      "kling-video-pro-10s",
+                      "kling-video-std-5s",
+                      "runway-video",
+                      "luma-video",
+                      "vidu-video",
+                      "pika-1.5"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "Cinematic drone tracking shot flying over illuminated Marina Bay Singapore at twilight, 24fps film grain"
+                  },
+                  "seconds": {
+                    "type": "string",
+                    "enum": [
+                      "5",
+                      "8",
+                      "10"
+                    ],
+                    "default": "5"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "1280x720",
+                      "720x1280",
+                      "1920x1080"
+                    ],
+                    "default": "1280x720"
+                  },
+                  "input_reference": {
+                    "type": "string",
+                    "description": "Optional starting frame image URL for image-to-video generation."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Video generation task created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/videos/{video_id}": {
+      "get": {
+        "tags": [
+          "05. Video Generation (Veo / Sora / Kling)"
+        ],
+        "operationId": "getVideoTask",
+        "summary": "Retrieve Video Task Status & Download URL",
+        "description": "Poll async video task state (`queued` -> `in_progress` -> `completed`) and obtain the final MP4 `video_url`.",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "video_67a9f10bc4"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Video task progress & MP4 URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/video/generations": {
+      "post": {
+        "tags": [
+          "05. Video Generation (Veo / Sora / Kling)"
+        ],
+        "operationId": "createUnifiedVideoGeneration",
+        "summary": "Unified Video Generations (Text-to-Video & Image-to-Video)",
+        "description": "Alternative unified video submission route supporting `aspect_ratio`, `duration`, and `image_url` across Veo, Sora 2, Kling, Runway, and Luma.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "sora-2",
+                    "enum": [
+                      "veo3.1",
+                      "veo3.1-4k",
+                      "veo3.1-pro",
+                      "sora-2",
+                      "sora-2-pro",
+                      "kling-video-pro-10s",
+                      "kling-video-std-5s",
+                      "runway-video",
+                      "luma-video",
+                      "vidu-video",
+                      "pika-1.5"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": "Macro slow-motion coffee espresso crema pouring into a glass cup, warm sunrise light"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "description": "Optional first-frame image URL for image-to-video."
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ],
+                    "default": "16:9"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "enum": [
+                      5,
+                      8,
+                      10
+                    ],
+                    "default": 5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Video job submission response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/audio/speech": {
+      "post": {
+        "tags": [
+          "06. Audio, Speech & Music"
+        ],
+        "operationId": "createSpeechTTS",
+        "summary": "Text-to-Speech Synthesis (`tts-1-hd`)",
+        "description": "Synthesize natural human-like speech audio (`mp3`, `opus`, `aac`, `flac`, `wav`, `pcm`) from input text.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "input",
+                  "voice"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "tts-1-hd"
+                  },
+                  "input": {
+                    "type": "string",
+                    "example": "Welcome to ChipperAI transparent unified AI gateway."
+                  },
+                  "voice": {
+                    "type": "string",
+                    "enum": [
+                      "alloy",
+                      "ash",
+                      "coral",
+                      "echo",
+                      "fable",
+                      "onyx",
+                      "nova",
+                      "sage",
+                      "shimmer"
+                    ],
+                    "default": "nova"
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "mp3",
+                      "opus",
+                      "aac",
+                      "flac",
+                      "wav",
+                      "pcm"
+                    ],
+                    "default": "mp3"
+                  },
+                  "speed": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 4.0,
+                    "default": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Binary audio stream",
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/audio/transcriptions": {
+      "post": {
+        "tags": [
+          "06. Audio, Speech & Music"
+        ],
+        "operationId": "createAudioTranscription",
+        "summary": "Speech-to-Text Transcription (`whisper-1`)",
+        "description": "Transcribe audio files (`mp3`, `mp4`, `m4a`, `wav`, `webm`) in 90+ languages with optional SRT/VTT subtitles.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "model"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "model": {
+                    "type": "string",
+                    "default": "whisper-1"
+                  },
+                  "language": {
+                    "type": "string",
+                    "example": "zh",
+                    "description": "Optional ISO-639-1 language hint."
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "text",
+                      "srt",
+                      "verbose_json",
+                      "vtt"
+                    ],
+                    "default": "json"
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "default": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transcribed text JSON or subtitle payload"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/audio/translations": {
+      "post": {
+        "tags": [
+          "06. Audio, Speech & Music"
+        ],
+        "operationId": "createAudioTranslation",
+        "summary": "Audio Translation to English (`whisper-1`)",
+        "description": "Translate spoken audio from any supported language directly into English text.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "model"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "model": {
+                    "type": "string",
+                    "default": "whisper-1"
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "text",
+                      "srt",
+                      "vtt"
+                    ],
+                    "default": "json"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Translated English transcript"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/suno/submit/music": {
+      "post": {
+        "tags": [
+          "06. Audio, Speech & Music"
+        ],
+        "operationId": "sunoSubmitMusic",
+        "summary": "Suno AI Music Generation (`suno-v3.5` / `suno-v3`)",
+        "description": "Generate full vocal or instrumental tracks via Suno proxy (supports inspiration mode via `gpt_description_prompt` or custom lyrics via `prompt` + `tags`). Poll audio URL with `GET /suno/fetch/{id}`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mv": {
+                    "type": "string",
+                    "enum": [
+                      "chirp-v3-5",
+                      "chirp-v3-0"
+                    ],
+                    "default": "chirp-v3-5"
+                  },
+                  "gpt_description_prompt": {
+                    "type": "string",
+                    "example": "Upbeat synthwave coding soundtrack with crisp arpeggios, 118 BPM"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Custom song lyrics (leave empty for inspiration mode)."
+                  },
+                  "tags": {
+                    "type": "string",
+                    "example": "synthwave, electronic, instrumental"
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Midnight Deploy"
+                  },
+                  "make_instrumental": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Suno task ID response"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/suno/fetch/{id}": {
+      "get": {
+        "tags": [
+          "06. Audio, Speech & Music"
+        ],
+        "operationId": "sunoFetchTask",
+        "summary": "Fetch Suno Music Task & Audio Stream URL",
+        "description": "Query generation status and retrieve playable MP3/video URLs for a submitted Suno job.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "suno_task_9f8a1b"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suno task payload with `audio_url` and cover art"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/embeddings": {
+      "post": {
+        "tags": [
+          "07. Embeddings, Rerank & Safety"
+        ],
+        "operationId": "createEmbeddings",
+        "summary": "Create Vector Embeddings (`text-embedding-3-large` / `small`)",
+        "description": "Generate dense vector representations for semantic search, RAG knowledge bases, and clustering.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "text-embedding-3-small",
+                    "enum": [
+                      "text-embedding-3-large",
+                      "text-embedding-3-small",
+                      "text-embedding-ada-002"
+                    ]
+                  },
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ],
+                    "example": [
+                      "Transparent 1:7 AI API billing",
+                      "7 fault-isolated channels"
+                    ]
+                  },
+                  "encoding_format": {
+                    "type": "string",
+                    "enum": [
+                      "float",
+                      "base64"
+                    ],
+                    "default": "float"
+                  },
+                  "dimensions": {
+                    "type": "integer",
+                    "description": "Optional output vector dimension truncation (for v3 embedding models)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Embedding vectors + token `usage`"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/rerank": {
+      "post": {
+        "tags": [
+          "07. Embeddings, Rerank & Safety"
+        ],
+        "operationId": "rerankDocuments",
+        "summary": "Cross-Encoder Document Reranking (RAG)",
+        "description": "Score and reorder candidate RAG passages against a user query (Cohere / Jina compatible schema).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "query",
+                  "documents"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "example": "bge-reranker-v2-m3"
+                  },
+                  "query": {
+                    "type": "string",
+                    "example": "How to avoid double /v1/v1 errors in Claude Code?"
+                  },
+                  "documents": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "Set ANTHROPIC_BASE_URL=https://chipperai.com without /v1 suffix.",
+                      "Use text-embedding-3-large for semantic vector retrieval."
+                    ]
+                  },
+                  "top_n": {
+                    "type": "integer",
+                    "default": 3
+                  },
+                  "return_documents": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Relevance-sorted `results` array"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/moderations": {
+      "post": {
+        "tags": [
+          "07. Embeddings, Rerank & Safety"
+        ],
+        "operationId": "createModeration",
+        "summary": "Content Safety & Policy Moderation",
+        "description": "Classify text inputs against content safety categories before downstream LLM invocation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "default": "omni-moderation-latest"
+                  },
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ],
+                    "example": "Hello, please review this Python function."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Moderation flags & category scores"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "tags": [
+          "08. Models, Billing & Gateway"
+        ],
+        "operationId": "listModels",
+        "summary": "List All 451 Active Audited Models (OpenAI & Anthropic Auto-Detect)",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "AnthropicApiKey": []
+          }
+        ],
+        "description": "Returns all **451 active audited models** available to your API key (25 unpriced `$60` fallback-30 traps automatically quarantined). Automatically adapts response format when called with `x-api-key` + `anthropic-version` headers.",
+        "responses": {
+          "200": {
+            "description": "Active model directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "example": "list"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ModelObject"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/models/{model}": {
+      "get": {
+        "tags": [
+          "08. Models, Billing & Gateway"
+        ],
+        "operationId": "retrieveModel",
+        "summary": "Retrieve Single Model Metadata",
+        "description": "Fetch availability and ownership metadata for a specific audited model ID.",
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "claude-sonnet-4-6"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single model object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/dashboard/billing/subscription": {
+      "get": {
+        "tags": [
+          "08. Models, Billing & Gateway"
+        ],
+        "operationId": "getBillingSubscription",
+        "summary": "Query API Key Quota Limit & Balance (`hard_limit_usd`)",
+        "description": "Compatible with OpenAI billing-check clients (Cherry Studio, ChatBox, LobeChat) to display real-time remaining API key quota.",
+        "responses": {
+          "200": {
+            "description": "Subscription quota limit in USD (1 USD = 500,000 quota units = ¥7.00 nominal).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "example": "billing_subscription"
+                    },
+                    "has_payment_method": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "hard_limit_usd": {
+                      "type": "number",
+                      "example": 100.0
+                    },
+                    "soft_limit_usd": {
+                      "type": "number",
+                      "example": 100.0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/v1/dashboard/billing/usage": {
+      "get": {
+        "tags": [
+          "08. Models, Billing & Gateway"
+        ],
+        "operationId": "getBillingUsage",
+        "summary": "Query Historical Quota Usage by Date Range",
+        "description": "Returns `total_usage` (in US cents) consumed by the authenticated API key between `start_date` and `end_date`.",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-12-01"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-12-31"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage summary (`total_usage` in USD cents).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "example": "list"
+                    },
+                    "total_usage": {
+                      "type": "number",
+                      "example": 1245.5
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimitError"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayError"
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "tags": [
+          "08. Models, Billing & Gateway"
+        ],
+        "operationId": "getGatewayStatus",
+        "summary": "Public Gateway Health & Capabilities (No Auth Required)",
+        "security": [],
+        "description": "Unauthenticated healthcheck returning gateway reachability, quota unit rate (`quota_per_unit: 500000`), and supported login/relay capabilities.",
+        "responses": {
+          "200": {
+            "description": "Gateway status JSON payload (`success: true`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
