@@ -1,0 +1,127 @@
+# LLM API Pricing Benchmark (451 Models), Anti-Token-Inflation CLI & IDE Configs
+
+<p align="center">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="https://chipperai.com/en/api-reference/?utm_source=github&utm_medium=readme-nav&utm_campaign=top">Interactive 34-Endpoint API Studio</a> ·
+  <a href="https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme-nav&utm_campaign=top">Free 451-Model Cost Calculator</a> ·
+  <a href="https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme-nav&utm_campaign=top">Token Inflation Checker</a>
+</p>
+
+<p align="center">
+  <img alt="Audited Models" src="https://img.shields.io/badge/Audited%20Models-451-10b981?style=flat-square">
+  <img alt="Live Endpoints" src="https://img.shields.io/badge/OpenAPI%203.1-34%20Endpoints-6366f1?style=flat-square">
+  <img alt="Transparent Settlement" src="https://img.shields.io/badge/Settlement-1%20USD%20%3D%20%C2%A57.00-3b82f6?style=flat-square">
+  <img alt="Quarantined Traps" src="https://img.shields.io/badge/%2460%20Traps%20Isolated-25-f59e0b?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-slate?style=flat-square">
+</p>
+
+A daily auto-synchronized open-source developer hub maintained by **[ChipperAI](https://chipperai.com/?utm_source=github&utm_medium=readme&utm_campaign=brand)**:
+
+- **Live Audited Dataset**: **451 active models** (292 token-billed + 159 fixed per-call video/image/reasoning) with **25 unpriced `$60` fallback-30 traps automatically isolated** — [`data/pricing-451-models.json`](./data/pricing-451-models.json) & [`data/pricing-table.md`](./data/pricing-table.md).
+- **Standalone Anti-Token-Inflation Auditor CLI (MIT)**: Zero-dependency Python script [`tools/audit_relay_inflation.py`](./tools/audit_relay_inflation.py) to benchmark TTFT and mathematically detect hidden `CompletionRatio` markups on **any** OpenAI or Anthropic relay.
+- **Zero-Pitfall IDE & SDK Configs**: Copy-ready setups for **Claude Code CLI** (prevents `/v1/v1/messages` 404), **Cursor**, **Cline**, **Roo Code**, **Cherry Studio**, **Dify**, **n8n**, **MCP**, Python & Node.js — [`configs/`](./configs/).
+- **Full 34-Endpoint OpenAPI 3.1 Spec**: Import straight into Apidog / Apifox / Postman / Scalar — [`openapi/chipperai-openapi-3.1.json`](./openapi/chipperai-openapi-3.1.json).
+
+---
+
+## 1. Quickstart: Audit Any AI API Relay in 10 Seconds
+
+Check if your current API relay is silently inflating `CompletionRatio` or exchange rates (runs 100% locally, zero dependencies):
+
+```bash
+# Offline bill check (compare reported prompt/completion tokens vs RMB billed)
+python3 tools/audit_relay_inflation.py \
+  --offline-audit --model claude-sonnet-4-6 \
+  --prompt-tokens 1000 --completion-tokens 1000 --charged-rmb 0.08
+
+# Live latency + billing probe (OpenAI-compatible or native Anthropic /v1/messages)
+python3 tools/audit_relay_inflation.py \
+  --protocol anthropic --base-url https://chipperai.com --api-key sk-your-key --model claude-sonnet-4-6
+```
+
+Prefer a browser UI with zero signup? Use our live **[Token Inflation Checker](https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme&utm_campaign=tool-inflation)** or **[451-Model Monthly Cost Calculator](https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme&utm_campaign=tool-calc)**.
+
+---
+
+## 2. Live Flagship Pricing Snapshot (Updated `2026-12-15`)
+
+All prices use transparent `1 USD = ¥7.00` settlement with exact 1:1 upstream ratios (`default = 0.25x` = 75% off official; `vip = 0.20x` = 80% off; `svip = 0.15x` = 85% off). Video/image/o3 models strictly enforce fixed `ModelPrice` so bills never spike.
+
+| Model ID | Isolated Channel | Billing Mode | Official 1:7 (RMB) | `default` (25%) | `svip` (15%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `claude-opus-5-5` | `claude` | Token / 1M | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
+| `claude-sonnet-4-6` | `claude` | Token / 1M | ¥21.00 / ¥105.00 | **¥5.25** / **¥26.25** | **¥3.15** / **¥15.75** |
+| `claude-haiku-4-5-20251001` | `claude` | Token / 1M | ¥7.00 / ¥35.00 | **¥1.75** / **¥8.75** | **¥1.05** / **¥5.25** |
+| `gpt-5.4` | `openai` | Token / 1M | ¥8.75 / ¥70.00 | **¥2.19** / **¥17.50** | **¥1.31** / **¥10.50** |
+| `gpt-4o` | `openai` | Token / 1M | ¥17.50 / ¥70.00 | **¥4.38** / **¥17.50** | **¥2.62** / **¥10.50** |
+| `gemini-4-argon` | `gemini` | Token / 1M | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
+| `gemini-2.5-flash` | `gemini` | Token / 1M | ¥2.10 / ¥16.80 | **¥0.53** / **¥4.20** | **¥0.32** / **¥2.52** |
+| `deepseek-v4-pro` | `deepseek` | Token / 1M | ¥21.00 / ¥42.00 | **¥5.25** / **¥10.50** | **¥3.15** / **¥6.30** |
+| `deepseek-chat` | `deepseek` | Token / 1M | ¥7.00 / ¥28.00 | **¥1.75** / **¥7.00** | **¥1.05** / **¥4.20** |
+| `grok-4.5` | `grok` | Token / 1M | ¥14.00 / ¥42.00 | **¥3.50** / **¥10.50** | **¥2.10** / **¥6.30** |
+| `o3` | `fixed_per_call` | Fixed / Call | ¥4.200 / call | **¥1.050** / call | **¥0.630** / call |
+| `veo3.1` | `fixed_per_call` | Fixed / Call | ¥7.000 / call | **¥1.750** / call | **¥1.050** / call |
+| `sora-2` | `fixed_per_call` | Fixed / Call | ¥0.700 / call | **¥0.175** / call | **¥0.105** / call |
+| `gpt-4o-image` | `fixed_per_call` | Fixed / Call | ¥0.280 / call | **¥0.070** / call | **¥0.042** / call |
+
+> View all **451 models**: [`data/pricing-table.md`](./data/pricing-table.md) · [`data/pricing-451-models.json`](./data/pricing-451-models.json) · [Live Interactive Models Plaza](https://chipperai.com/en/models/?utm_source=github&utm_medium=readme&utm_campaign=models-plaza)
+
+---
+
+## 3. Drop-In IDE & SDK Configurations
+
+### Claude Code CLI (Native `/v1/messages` + Prompt Caching)
+
+```bash
+# CRITICAL: NEVER add /v1 to ANTHROPIC_BASE_URL
+export ANTHROPIC_BASE_URL="https://chipperai.com"
+export ANTHROPIC_AUTH_TOKEN="sk-your-chipperai-key"
+claude --model claude-sonnet-4-6
+```
+
+### Cursor / Cline / Roo Code / OpenAI Python SDK
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="https://chipperai.com/v1", api_key="sk-your-chipperai-key")
+resp = client.chat.completions.create(
+    model="gpt-5.4",
+    messages=[{"role": "user", "content": "Hello from ChipperAI!"}],
+)
+print(resp.choices[0].message.content)
+```
+
+- Full configs: [`configs/claude-code.sh`](./configs/claude-code.sh) · [`configs/cursor-cline-cherry.md`](./configs/cursor-cline-cherry.md) · [`configs/dify-n8n-mcp.md`](./configs/dify-n8n-mcp.md) · [`configs/sdk-examples.py`](./configs/sdk-examples.py) · [`configs/node-examples.mjs`](./configs/node-examples.mjs)
+
+---
+
+## 4. Free Zero-Signup Developer Tools & Live Docs
+
+| Resource | What It Does | Live URL |
+| :--- | :--- | :--- |
+| **Interactive API Studio (34 Endpoints)** | Test OpenAI, Claude, Gemini, Image, Video, Audio & `/api/status` live in browser | [https://chipperai.com/en/api-reference/](https://chipperai.com/en/api-reference/?utm_source=github&utm_medium=readme&utm_campaign=api-studio) |
+| **451-Model Cost Calculator** | Compare official 1:7 monthly bills vs `default` (0.25x) & `svip` (0.15x) | [https://chipperai.com/tools/cost-calculator/](https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme&utm_campaign=calc) |
+| **Token Inflation Checker** | Detect hidden `CompletionRatio` or exchange-rate markups in 10 seconds | [https://chipperai.com/tools/inflation-checker/](https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme&utm_campaign=inflation) |
+| **IDE Config Generator** | Auto-generate zero-pitfall configs for Claude Code, Cursor, Cline, Cherry Studio, Dify | [https://chipperai.com/tools/config-generator/](https://chipperai.com/tools/config-generator/?utm_source=github&utm_medium=readme&utm_campaign=cfg-gen) |
+| **Apidog Public OpenAPI Docs** | Hosted OpenAPI 3.1 + `/llms.txt` + MCP reference | [https://chipperai.apidog.io/](https://chipperai.apidog.io/) |
+
+---
+
+## 5. Latest Engineering Benchmarks & Guides (Auto-Synced)
+
+### English
+- [Complete Setup & Troubleshooting Guide for Claude Code, Cursor, Cline & Cherry Studio (401/429/SSE Fixes)](./articles/en/claude-code-cursor-cline-setup-and-error-fix.md) · ([Live Web Guide](https://chipperai.com/en/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
+- [Cline v4.1.28 (2026-12 Pricing & Engineering Guide)](./articles/en/cline-v4-1-28.md) · ([Live Web Guide](https://chipperai.com/en/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme&utm_campaign=cline-v4-1-28))
+- [2026 Frontier Coding & Video Model API Cost Benchmark — Claude vs GPT-5.4 vs Gemini 4 vs DeepSeek vs Veo3.1](./articles/en/flagship-coding-models-cost-benchmark-2026.md) · ([Live Web Guide](https://chipperai.com/en/blog/flagship-coding-models-cost-benchmark-2026/?utm_source=github&utm_medium=readme&utm_campaign=flagship-coding-models-cost-benchmark-2026))
+- [Exposing Hidden Token Inflation in LLM API Proxies — Transparent 1:7 Billing Audit Across 451 Models](./articles/en/transparent-1-to-7-anti-inflation-audit.md) · ([Live Web Guide](https://chipperai.com/en/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=readme&utm_campaign=transparent-1-to-7-anti-inflation-audit))
+
+### 中文专栏 ([完整中文说明](./README.zh-CN.md))
+- [Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([中文原文](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
+- [Cline v4.1.28 API 价格与接入指南（2026-12 实测与透明计费指南）](./articles/zh/cline-v4-1-28.md) · ([中文原文](https://chipperai.com/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme&utm_campaign=cline-v4-1-28))
+- [2026 旗舰编码与多模态视频模型 API 实付成本横评：Claude vs GPT-5.4 vs Gemini 4 vs DeepSeek vs Veo3.1](./articles/zh/flagship-coding-models-cost-benchmark-2026.md) · ([中文原文](https://chipperai.com/blog/flagship-coding-models-cost-benchmark-2026/?utm_source=github&utm_medium=readme&utm_campaign=flagship-coding-models-cost-benchmark-2026))
+- [拆穿 AI API 中转站“低汇率注水”套路：1:7 透明计费与 451 模型逐项审计白皮书](./articles/zh/transparent-1-to-7-anti-inflation-audit.md) · ([中文原文](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=readme&utm_campaign=transparent-1-to-7-anti-inflation-audit))
+
+---
+
+*Licensed under MIT. Pricing dataset & OpenAPI spec automatically synchronized from [ChipperAI](https://chipperai.com/?utm_source=github&utm_medium=readme-footer&utm_campaign=hub).*
