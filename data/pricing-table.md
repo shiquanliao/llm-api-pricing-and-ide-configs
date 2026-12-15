@@ -1,6 +1,6 @@
 # Full Audited Pricing Matrix (451 Active Models)
 
-> Last synchronized: `2026-12-15T18:58:11.342525+00:00` | Machine-readable JSON: [`data/pricing-451-models.json`](./pricing-451-models.json) | Live Web Explorer: [https://chipperai.com/zh/models/](https://chipperai.com/zh/models/?utm_source=github&utm_medium=dataset&utm_campaign=pricing-table)
+> Last synchronized: `2026-12-15` | Machine-readable JSON: [`data/pricing-451-models.json`](./pricing-451-models.json) | Live Web Explorer: [https://chipperai.com/zh/models/](https://chipperai.com/zh/models/?utm_source=github&utm_medium=dataset&utm_campaign=pricing-table)
 
 | Model ID | Channel | Mode | Official 1:7 (RMB) | `default` (0.25x) | `svip` (0.15x) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
