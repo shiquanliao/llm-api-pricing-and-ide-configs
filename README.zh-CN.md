@@ -1,0 +1,90 @@
+# 451 模型 AI API 透明价格表、反 Token 注水检测 CLI 与 Claude Code / Cursor 一键配置集
+
+<p align="center">
+  <a href="./README.md">English</a> | <strong>简体中文</strong> ·
+  <a href="https://chipperai.com/zh/api-reference/?utm_source=github&utm_medium=readme-zh-nav&utm_campaign=top">34 接口在线调试台</a> ·
+  <a href="https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme-zh-nav&utm_campaign=top">451 模型月费计算器</a> ·
+  <a href="https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme-zh-nav&utm_campaign=top">中转站注水自测器</a>
+</p>
+
+本仓库由 **[ChipperAI (https://chipperai.com)](https://chipperai.com/?utm_source=github&utm_medium=readme-zh&utm_campaign=brand)** 每日自动同步更新，专为国内 AI 编程与 Agent 开发者提供**开源防坑工具、实时透明价格数据集与零出错 IDE 配置模板**：
+
+- **全量 451 个已审计活跃模型实时价格**：覆盖按量 Token（292 个）与按次固定价视频/生图（159 个），自动隔离 **25 个上游未定价 `$60/1M` 陷阱模型** → [`data/pricing-451-models.json`](./data/pricing-451-models.json) / [`data/pricing-table.md`](./data/pricing-table.md)
+- **开源反 Token 注水审计脚本（MIT 协议，零依赖）**：[`tools/audit_relay_inflation.py`](./tools/audit_relay_inflation.py)，支持对**任意** OpenAI / Anthropic 中转站实测延迟、检测是否偷改 `CompletionRatio` 或暗箱注水
+- **主流编程工具 10 秒防坑配置**：彻底避开 Claude Code 双 `/v1/v1` 404 报错，覆盖 **Claude Code CLI、Cursor、Cline、Roo Code、Cherry Studio、Dify、n8n、MCP** → [`configs/`](./configs/)
+- **完整 34 端点 OpenAPI 3.1 规范**：覆盖 OpenAI、Anthropic 原生、Gemini 原生 `v1beta`、Midjourney、Veo 3.1、Sora 2、Kling、TTS/Whisper、Suno 与 Embeddings/Rerank → [`openapi/chipperai-openapi-3.1.json`](./openapi/chipperai-openapi-3.1.json)
+
+---
+
+## 一、10 秒自测你的中转站有没有“偷改倍率 / 注水 Token”
+
+```bash
+# 1. 离线账单复核（把任意中转站返回的 prompt/completion tokens 和实扣人民币填进去）
+python3 tools/audit_relay_inflation.py \
+  --offline-audit --model claude-sonnet-4-6 \
+  --prompt-tokens 1000 --completion-tokens 1000 --charged-rmb 0.08
+
+# 2. 线上直连测速 + 协议连通性审计（支持 OpenAI 与 Anthropic 原生 /v1/messages）
+python3 tools/audit_relay_inflation.py \
+  --protocol anthropic --base-url https://chipperai.com --api-key sk-your-key --model claude-sonnet-4-6
+```
+
+不想跑脚本？直接打开免注册网页版：**[AI 中转站注水自测器](https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme-zh&utm_campaign=inflation)** · **[451 模型成本计算器](https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme-zh&utm_campaign=calc)**。
+
+---
+
+## 二、热门旗舰实时透明价快照（更新于 `2026-12-15`）
+
+坚持 **1 USD = ¥7.00 透明汇率** + 上游真实倍率 1:1 映射，公开分组直降：`default`（0.25x = 官方 2.5 折）、`vip`（0.20x = 2.0 折）、`svip`（0.15x = 1.5 折）。按次模型强制优先命中 `ModelPrice` 绝不穿仓。
+
+| 模型 ID | 独立故障隔离渠道 | 计费模式 | 官方 1:7 原价 | `default` (2.5折) | `svip` (1.5折) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `claude-opus-5-5` | `claude` | 按量 Token (1M) | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
+| `claude-sonnet-4-6` | `claude` | 按量 Token (1M) | ¥21.00 / ¥105.00 | **¥5.25** / **¥26.25** | **¥3.15** / **¥15.75** |
+| `claude-haiku-4-5-20251001` | `claude` | 按量 Token (1M) | ¥7.00 / ¥35.00 | **¥1.75** / **¥8.75** | **¥1.05** / **¥5.25** |
+| `gpt-5.4` | `openai` | 按量 Token (1M) | ¥8.75 / ¥70.00 | **¥2.19** / **¥17.50** | **¥1.31** / **¥10.50** |
+| `gpt-4o` | `openai` | 按量 Token (1M) | ¥17.50 / ¥70.00 | **¥4.38** / **¥17.50** | **¥2.62** / **¥10.50** |
+| `gemini-4-argon` | `gemini` | 按量 Token (1M) | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
+| `gemini-2.5-flash` | `gemini` | 按量 Token (1M) | ¥2.10 / ¥16.80 | **¥0.53** / **¥4.20** | **¥0.32** / **¥2.52** |
+| `deepseek-v4-pro` | `deepseek` | 按量 Token (1M) | ¥21.00 / ¥42.00 | **¥5.25** / **¥10.50** | **¥3.15** / **¥6.30** |
+| `deepseek-chat` | `deepseek` | 按量 Token (1M) | ¥7.00 / ¥28.00 | **¥1.75** / **¥7.00** | **¥1.05** / **¥4.20** |
+| `grok-4.5` | `grok` | 按量 Token (1M) | ¥14.00 / ¥42.00 | **¥3.50** / **¥10.50** | **¥2.10** / **¥6.30** |
+| `o3` | `fixed_per_call` | 按次固定价 | ¥4.200 / 次 | **¥1.050** / 次 | **¥0.630** / 次 |
+| `veo3.1` | `fixed_per_call` | 按次固定价 | ¥7.000 / 次 | **¥1.750** / 次 | **¥1.050** / 次 |
+| `sora-2` | `fixed_per_call` | 按次固定价 | ¥0.700 / 次 | **¥0.175** / 次 | **¥0.105** / 次 |
+| `gpt-4o-image` | `fixed_per_call` | 按次固定价 | ¥0.280 / 次 | **¥0.070** / 次 | **¥0.042** / 次 |
+
+> 查看全部 **451 个模型**：[`data/pricing-table.md`](./data/pricing-table.md) · [在线筛选模型广场](https://chipperai.com/zh/models/?utm_source=github&utm_medium=readme-zh&utm_campaign=models)
+
+---
+
+## 三、Claude Code / Cursor / Cline 零出错配置速查
+
+### Claude Code CLI（原生 `/v1/messages` · 保留 Prompt Caching 省 90%）
+
+```bash
+# 切记：ANTHROPIC_BASE_URL 严禁加 /v1 后缀！
+export ANTHROPIC_BASE_URL="https://chipperai.com"
+export ANTHROPIC_AUTH_TOKEN="sk-your-chipperai-key"
+claude --model claude-sonnet-4-6
+```
+
+更多客户端配置（Cursor / Cline / Roo Code / Cherry Studio / Dify / n8n / Python / Node.js）：
+- [`configs/claude-code.sh`](./configs/claude-code.sh)
+- [`configs/cursor-cline-cherry.md`](./configs/cursor-cline-cherry.md)
+- [`configs/dify-n8n-mcp.md`](./configs/dify-n8n-mcp.md)
+- [`configs/sdk-examples.py`](./configs/sdk-examples.py)
+- [网页版 IDE 一键配置生成器（免注册）](https://chipperai.com/tools/config-generator/?utm_source=github&utm_medium=readme-zh&utm_campaign=cfg-gen)
+
+---
+
+## 四、在线接口文档与最新技术实测专栏
+
+- **自建 34 接口在线调试台（免 Key 可直测 `/api/status`）**：[https://chipperai.com/zh/api-reference/](https://chipperai.com/zh/api-reference/?utm_source=github&utm_medium=readme-zh&utm_campaign=api-ref)
+- **Apidog 国际版公开文档（含 `llms.txt` & MCP）**：[https://chipperai.apidog.io/](https://chipperai.apidog.io/)
+
+### 最新原创技术文章（每日自动同步）
+- [Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([网页版](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme-zh&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
+- [Cline v4.1.28 API 价格与接入指南（2026-12 实测与透明计费指南）](./articles/zh/cline-v4-1-28.md) · ([网页版](https://chipperai.com/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme-zh&utm_campaign=cline-v4-1-28))
+- [2026 旗舰编码与多模态视频模型 API 实付成本横评：Claude vs GPT-5.4 vs Gemini 4 vs DeepSeek vs Veo3.1](./articles/zh/flagship-coding-models-cost-benchmark-2026.md) · ([网页版](https://chipperai.com/blog/flagship-coding-models-cost-benchmark-2026/?utm_source=github&utm_medium=readme-zh&utm_campaign=flagship-coding-models-cost-benchmark-2026))
+- [拆穿 AI API 中转站“低汇率注水”套路：1:7 透明计费与 451 模型逐项审计白皮书](./articles/zh/transparent-1-to-7-anti-inflation-audit.md) · ([网页版](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=readme-zh&utm_campaign=transparent-1-to-7-anti-inflation-audit))
