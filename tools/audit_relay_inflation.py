@@ -5,7 +5,7 @@ Zero external dependencies (Python 3.9+ stdlib only). Works against ANY OpenAI-c
 or native Anthropic API gateway to verify:
   1. End-to-end TTFT (Time-To-First-Token) & SSE streaming zero-buffer health.
   2. Reported `prompt_tokens` / `completion_tokens` sanity check.
-  3. Mathematical billing audit against official 1:7 USD/RMB list ratios to detect
+  3. Mathematical billing audit against official 1:6.7 USD/RMB list ratios to detect
      stealth CompletionRatio markups or hidden exchange-rate inflation.
 
 Maintained by ChipperAI (https://chipperai.com)
@@ -37,7 +37,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 # Verified official baseline ratios synchronized from https://chipperai.com/zh/pricing-feed.json
-# Formula (1 USD = 7.00 RMB):
+# Formula (1 USD = 6.70 RMB):
 #   official_in_rmb_1m  = model_ratio * 2.0 * 7.0
 #   official_out_rmb_1m = model_ratio * 2.0 * completion_ratio * 7.0
 OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
@@ -794,7 +794,7 @@ def compute_billing_verdict(
         res["charged_rmb"] = round(charged_rmb, 6)
         res["effective_official_discount"] = f"{eff_ratio * 10:.2f}折 ({eff_ratio * 100:.1f}% of official)"
         if eff_ratio > 1.05:
-            res["verdict"] = "HIGH_RISK_INFLATION — Effective charge exceeds 105% of official 1:7 list price!"
+            res["verdict"] = "HIGH_RISK_INFLATION — Effective charge exceeds 105% of official 1:6.7 list price!"
         elif eff_ratio > 0.45:
             res["verdict"] = "ABOVE_MARKET — Higher than standard 0.20x-0.25x transparent group pricing."
         else:
