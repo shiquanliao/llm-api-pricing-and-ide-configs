@@ -10,13 +10,13 @@ For multi-file architectural refactoring, surgical code diffs, and autonomous Cl
 
 Every model below supports both native Anthropic `/v1/messages` and OpenAI `/v1/chat/completions` endpoints with the same `sk-` API key:
 
-| Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | svip (0.15x) RMB | Engineering Role |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `claude-opus-5-5` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | **¥4.20 / ¥21.00** | Frontier architecture, deep refactors & concurrency audits |
-| `claude-opus-4-6` | `2.5` / `5.0x` | `$5.00 / $25.00` | **¥8.75 / ¥43.75** | ¥7.00 / ¥35.00 | **¥5.25 / ¥26.25** | Legacy 4.6 workflows (migrate to Opus 5.5 for -20% cost) |
-| `claude-sonnet-5-5` | `1.0` / `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | ¥2.80 / ¥14.00 | **¥2.10 / ¥10.50** | Next-gen daily AI coding sweet spot |
-| `claude-sonnet-4-6` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | **¥3.15 / ¥15.75** | Proven production full-stack coding & test generation |
-| `claude-haiku-4-5-20251001` | `0.5` / `5.0x` | `$1.00 / $5.00` | **¥1.75 / ¥8.75** | ¥1.40 / ¥7.00 | **¥1.05 / ¥5.25** | Sub-agent repo indexing, commit summaries & linting |
+| Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | Engineering Role |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `claude-opus-5-5` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | Frontier architecture, deep refactors & concurrency audits |
+| `claude-opus-4-6` | `2.5` / `5.0x` | `$5.00 / $25.00` | **¥8.75 / ¥43.75** | ¥7.00 / ¥35.00 | Legacy 4.6 workflows (migrate to Opus 5.5 for -20% cost) |
+| `claude-sonnet-5-5` | `1.0` / `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | ¥2.80 / ¥14.00 | Next-gen daily AI coding sweet spot |
+| `claude-sonnet-4-6` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | Proven production full-stack coding & test generation |
+| `claude-haiku-4-5-20251001` | `0.5` / `5.0x` | `$1.00 / $5.00` | **¥1.75 / ¥8.75** | ¥1.40 / ¥7.00 | Sub-agent repo indexing, commit summaries & linting |
 
 ## 2. Zero-Pitfall Claude Code CLI & Native Anthropic SDK Setup
 
