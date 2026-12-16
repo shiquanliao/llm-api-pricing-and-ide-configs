@@ -121,6 +121,7 @@ print(resp.choices[0].message.content)
 - [OpenAI GPT-6.1 Sol, GPT-6 Luna & GPT-5.4 API Guide: 66% Price Drop, Responses API & Migration Playbook](./articles/en/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([Live Web Guide](https://chipperai.com/en/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
 - [GPT-6.3 Astra Lands: Frontier Benchmarks, 3x Usage, and What It Means for API Teams](./articles/en/introducing-gpt-6-3-astra.md) · ([Live Web Guide](https://chipperai.com/en/blog/introducing-gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=introducing-gpt-6-3-astra))
 - [Veo 3.1 vs Sora 2 Fixed Per-Call Video Generation API Benchmark (2026-12 Pricing & Engineering Guide)](./articles/en/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([Live Web Guide](https://chipperai.com/en/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
+- [GPT-6.3 Astra: A 25% Speed Claim Still Needs a Production Latency Test](./articles/en/gpt-6-3-astra.md) · ([Live Web Guide](https://chipperai.com/en/blog/gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-3-astra))
 
 ### 中文专栏 ([完整中文说明](./README.zh-CN.md))
 - [Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([中文原文](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
@@ -134,6 +135,7 @@ print(resp.choices[0].message.content)
 - [Google Gemini 4 涨价 25%：月耗 5000 万 Token 团队多掏 ¥2100 的三条出路](./articles/zh/google-raises-gemini-4-prices-by-25.md) · ([中文原文](https://chipperai.com/blog/google-raises-gemini-4-prices-by-25/?utm_source=github&utm_medium=readme&utm_campaign=google-raises-gemini-4-prices-by-25))
 - [OpenAI GPT-6.1 Sol / GPT-6 Luna 与 GPT-5.4 深度拆解：新一代价格跳水、Responses API 实战与迁移指南](./articles/zh/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([中文原文](https://chipperai.com/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
 - [GPT-6.3 Astra 未上线前，工程团队应该用什么替代方案](./articles/zh/introducing-gpt-6-3-astra.md) · ([中文原文](https://chipperai.com/blog/introducing-gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=introducing-gpt-6-3-astra))
+- [GPT-6.3 Astra核心能力解析：实测边界与工程实践](./articles/zh/gpt-6-3-astra.md) · ([中文原文](https://chipperai.com/blog/gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-3-astra))
 
 ---
 
