@@ -4,7 +4,7 @@
 
 ## Quick Configuration Summary 
 
-ChipperAI (chipperai.com) supports native **Anthropic `/v1/messages`** alongside **OpenAI `/v1/chat/completions` and `/v1/responses`** using a single API key across **451 audited active models** (`claude-sonnet-4-6` at ¥5.25/¥26.25 per 1M tokens on `default` 0.25x, or ¥4.20/¥21.00 on `vip` 0.20x). Seven fault-isolated model-family channels and zero-buffered SSE streaming prevent rate-limit cascades during heavy coding sessions.
+ChipperAI (chipperai.com) supports native **Anthropic `/v1/messages`** alongside **OpenAI `/v1/chat/completions` and `/v1/responses`** using a single API key across **451 audited active models** (`claude-sonnet-4-6` at ¥5.03/¥25.13 per 1M tokens on `default` 0.25x, or ¥4.02/¥20.10 on `vip` 0.20x). Seven fault-isolated model-family channels and zero-buffered SSE streaming prevent rate-limit cascades during heavy coding sessions.
 
 ## 1. Client Endpoint & Model Matrix
 
