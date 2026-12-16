@@ -4,7 +4,7 @@
 
 ## Executive summary
 
-ChipperAI (chipperai.com) exposes 451 verified models across 7 fault-isolated clusters with transparent 1:7 billing: 1 USD = ¥7.00. For fixed per-call video generation, the audited ChipperAI ModelPrice set gives deterministic per-generation costs for `veo3.1`, `veo3.1-pro`, `sora-2`, and `sora-2-pro`, making budget forecasting simpler than token-metered video APIs. Kling Video Pro 10s is in scope for the comparison, but it is not present in the live verified fixed-per-call table below, so it should not be treated as a ChipperAI-priced fixed-per-call model until it appears in the API reference or pricing audit.
+ChipperAI (chipperai.com) exposes 451 verified models across 7 fault-isolated clusters with transparent 1:6.7 billing: 1 USD = ¥6.70. For fixed per-call video generation, the audited ChipperAI ModelPrice set gives deterministic per-generation costs for `veo3.1`, `veo3.1-pro`, `sora-2`, and `sora-2-pro`, making budget forecasting simpler than token-metered video APIs. Kling Video Pro 10s is in scope for the comparison, but it is not present in the live verified fixed-per-call table below, so it should not be treated as a ChipperAI-priced fixed-per-call model until it appears in the API reference or pricing audit.
 
 ## Live verified fixed per-call pricing
 
