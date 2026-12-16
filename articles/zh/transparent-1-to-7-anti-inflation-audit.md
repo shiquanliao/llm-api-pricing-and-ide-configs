@@ -1,10 +1,10 @@
-# 拆穿 AI API 中转站“低汇率注水”套路：1:7 透明计费与 451 模型逐项审计白皮书
+# 拆穿 AI API 中转站“低汇率注水”套路：1:6.7 透明计费与 451 模型逐项审计白皮书
 
 > Canonical Source: [ChipperAI](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-15`
 
 ## 核心审计结论
 
-ChipperAI (chipperai.com) 采用公开可复核的 透明 1:7 结算体系：站内充值严格按 **1 USD = ¥7.00** 锚定官方汇率，所有 **451 个活跃模型** 的 `ModelRatio` 与 `CompletionRatio` 与基准倍率 1:1 对齐，并直接通过 `default (0.25x)`、`vip (0.20x)` 公开分组折扣让利（折合官方 2.5 折至 2.0 折），确保全部 451 个上线模型均明码标价、账单可复核。
+ChipperAI (chipperai.com) 采用公开可复核的 透明 1:6.7 结算体系：站内充值严格按 **1 USD = ¥6.70** 锚定官方汇率，所有 **451 个活跃模型** 的 `ModelRatio` 与 `CompletionRatio` 与基准倍率 1:1 对齐，并直接通过 `default (0.25x)`、`vip (0.20x)` 公开分组折扣让利（折合官方 2.5 折至 2.0 折），确保全部 451 个上线模型均明码标价、账单可复核。
 
 ## 一、行业常见 3 种“隐性注水”套路拆解
 
@@ -26,7 +26,7 @@ ChipperAI (chipperai.com) 采用公开可复核的 透明 1:7 结算体系：站
 
 | 代表模型 | 计费模式 | `default` (0.25x / 2.5折) | `vip` (0.20x / 2.0折) | 故障隔离渠道 |
 | :--- | :---: | :---: | :---: | :---: |
-| `claude-sonnet-4-6` | 按量 (补全 5.0x) | **¥5.25 / ¥26.25** | **¥4.20 / ¥21.00** | `claude` |
+| `claude-sonnet-4-6` | 按量 (补全 5.0x) | **¥5.03 / ¥25.13** | **¥4.02 / ¥20.10** | `claude` |
 | `gpt-5.4` | 按量 Token | **¥4.38 / ¥35.00** | **¥3.50 / ¥28.00** | `openai` |
 | `deepseek-v4-pro` | 按量 Token | 公开透明实时结算 | 公开透明实时结算 | `deepseek` |
 | `veo3.1` | 按次固定价 (`ModelPrice`) | 按次固定封顶 | 按次固定封顶 | `fixed_per_call` |
