@@ -5,21 +5,21 @@
 ## Executive Verdict
 
 Across **ChipperAI (`chipperai.com`)**'s live audit of **451 active models** (**1 USD = ¥7.00 RMB** transparent settlement, **7 fault-isolated channels**, zero hidden `CompletionRatio` markups), the three flagship families occupy clear optimal lanes:
-- **Best for Multi-File Architecture & Claude Code**: `claude-opus-5-5` (`default` ¥7.00/¥35.00, `svip` ¥4.20/¥21.00)
-- **Best All-Round Value & Tool Orchestration**: `gpt-6.1-sol` and `claude-sonnet-5-5` tied at **¥3.50/¥17.50** (`svip` **¥2.10/¥10.50**)
+- **Best for Multi-File Architecture & Claude Code**: `claude-opus-5-5` (`default` ¥7.00/¥35.00, `vip` ¥5.60/¥28.00)
+- **Best All-Round Value & Tool Orchestration**: `gpt-6.1-sol` and `claude-sonnet-5-5` tied at **¥3.50/¥17.50** (`vip` **¥2.80/¥14.00**)
 - **Best for Native Multimodal & Long Context**: `gemini-4-neon` (¥5.25/¥26.25) and `gemini-4-carbon` (¥7.00/¥35.00)
 - **Best Ultra-Low-Cost High-QPS Router**: `gpt-6-luna` (**¥0.175/¥0.875**, **97.5% cheaper** than top flagships)
 
 ## 1. Side-by-Side Audited Pricing & Monthly Budget Table
 
-| Model ID | Isolated Channel | Completion | Official (USD/1M) | ChipperAI default (0.25x) | ChipperAI svip (0.15x) | Monthly Cost (10M in + 2M out, default) | Core Strength |
+| Model ID | Isolated Channel | Completion | Official (USD/1M) | ChipperAI default (0.25x) | ChipperAI vip (0.20x) | Monthly Cost (10M in + 2M out, default) | Core Strength |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `claude-opus-5-5` | `claude` | `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | **¥4.20 / ¥21.00** | **¥140.00 / mo** | Deep refactors, precision diffs, Prompt Caching |
-| `gemini-4-carbon` | `gemini` | `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | **¥4.20 / ¥21.00** | **¥140.00 / mo** | Massive-context reasoning & multimodal research |
-| `gemini-4-neon` | `gemini` | `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | **¥3.15 / ¥15.75** | **¥105.00 / mo** | Docs, vision, audio & video unified analysis |
-| `gpt-6.1-sol` | `openai` | `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | **¥2.10 / ¥10.50** | **¥70.00 / mo** | Responses API, structured tools & strong coding ROI |
-| `claude-sonnet-5-5` | `claude` | `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | **¥2.10 / ¥10.50** | **¥70.00 / mo** | Fast everyday full-stack engineering sweet spot |
-| `gpt-6-luna` | `openai` | `5.0x` | `$0.10 / $0.50` | **¥0.175 / ¥0.875** | **¥0.105 / ¥0.525** | **¥3.50 / mo** | High-QPS routing, classifiers & RAG preprocessing |
+| `claude-opus-5-5` | `claude` | `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | **¥5.60 / ¥28.00** | **¥140.00 / mo** | Deep refactors, precision diffs, Prompt Caching |
+| `gemini-4-carbon` | `gemini` | `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | **¥5.60 / ¥28.00** | **¥140.00 / mo** | Massive-context reasoning & multimodal research |
+| `gemini-4-neon` | `gemini` | `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | **¥4.20 / ¥21.00** | **¥105.00 / mo** | Docs, vision, audio & video unified analysis |
+| `gpt-6.1-sol` | `openai` | `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | **¥2.80 / ¥14.00** | **¥70.00 / mo** | Responses API, structured tools & strong coding ROI |
+| `claude-sonnet-5-5` | `claude` | `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | **¥2.80 / ¥14.00** | **¥70.00 / mo** | Fast everyday full-stack engineering sweet spot |
+| `gpt-6-luna` | `openai` | `5.0x` | `$0.10 / $0.50` | **¥0.175 / ¥0.875** | **¥0.140 / ¥0.700** | **¥3.50 / mo** | High-QPS routing, classifiers & RAG preprocessing |
 
 > **Real Team Monthly Simulation (10M input + 2M output tokens/month)**:
 > - Direct official `claude-opus-5-5` billing: `$80 ≈ ¥560/month`.
