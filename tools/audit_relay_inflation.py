@@ -776,7 +776,7 @@ def compute_billing_verdict(
     )
     official_rmb = official_usd * usd_rmb_rate
     transparent_default_rmb = official_rmb * 0.25
-    transparent_svip_rmb = official_rmb * 0.15
+    transparent_vip_rmb = official_rmb * 0.20
 
     res: dict[str, Any] = {
         "model": model,
@@ -787,7 +787,7 @@ def compute_billing_verdict(
         "completion_tokens": completion_tokens,
         "official_1to7_rmb": round(official_rmb, 6),
         "transparent_25pct_rmb": round(transparent_default_rmb, 6),
-        "transparent_15pct_rmb": round(transparent_svip_rmb, 6),
+        "transparent_20pct_rmb": round(transparent_vip_rmb, 6),
     }
     if charged_rmb is not None and official_rmb > 0:
         eff_ratio = charged_rmb / official_rmb
@@ -796,7 +796,7 @@ def compute_billing_verdict(
         if eff_ratio > 1.05:
             res["verdict"] = "HIGH_RISK_INFLATION — Effective charge exceeds 105% of official 1:7 list price!"
         elif eff_ratio > 0.45:
-            res["verdict"] = "ABOVE_MARKET — Higher than standard 0.15x-0.25x transparent group pricing."
+            res["verdict"] = "ABOVE_MARKET — Higher than standard 0.20x-0.25x transparent group pricing."
         else:
             res["verdict"] = "TRANSPARENT_RANGE — Billing is within expected discount band (still verify prompt_tokens)."
     return res
