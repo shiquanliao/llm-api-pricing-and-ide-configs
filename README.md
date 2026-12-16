@@ -118,6 +118,7 @@ print(resp.choices[0].message.content)
 - [Google Gemini 4 (Neon, Carbon, Hydrogen) & Gemini 3.1 Pro API Pricing, Benchmarks & Native /v1beta Guide](./articles/en/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([Live Web Guide](https://chipperai.com/en/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
 - [2026 Flagship Showdown: Gemini 4 vs GPT-6.1 Sol vs Claude Opus 5.5 — Coding, Multimodal & Transparent 1:7 Cost Benchmark](./articles/en/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark.md) · ([Live Web Guide](https://chipperai.com/en/blog/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark))
 - [OpenAI GPT-6.1 Sol, GPT-6 Luna & GPT-5.4 API Guide: 66% Price Drop, Responses API & Migration Playbook](./articles/en/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([Live Web Guide](https://chipperai.com/en/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
+- [Introducing GPT-6.3 Astra (2026-12 Pricing & Engineering Guide)](./articles/en/introducing-gpt-6-3-astra.md) · ([Live Web Guide](https://chipperai.com/en/blog/introducing-gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=introducing-gpt-6-3-astra))
 - [Veo 3.1 vs Sora 2 Fixed Per-Call Video Generation API Benchmark (2026-12 Pricing & Engineering Guide)](./articles/en/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([Live Web Guide](https://chipperai.com/en/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
 
 ### 中文专栏 ([完整中文说明](./README.zh-CN.md))
@@ -130,6 +131,7 @@ print(resp.choices[0].message.content)
 - [Google Gemini 4（Neon / Carbon / Hydrogen）与 Gemini 3.1 Pro API 深度实测、价格拆解与原生 /v1beta 接入指南](./articles/zh/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([中文原文](https://chipperai.com/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
 - [2026 三大旗舰 API 终极横评：Gemini 4 vs GPT-6.1 Sol vs Claude Opus 5.5 编程、多模态与透明 1:7 成本对决](./articles/zh/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark.md) · ([中文原文](https://chipperai.com/blog/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark))
 - [OpenAI GPT-6.1 Sol / GPT-6 Luna 与 GPT-5.4 深度拆解：新一代价格跳水、Responses API 实战与迁移指南](./articles/zh/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([中文原文](https://chipperai.com/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
+- [GPT-6.3 Astra 正式发布：核心升级与上手指南](./articles/zh/introducing-gpt-6-3-astra.md) · ([中文原文](https://chipperai.com/blog/introducing-gpt-6-3-astra/?utm_source=github&utm_medium=readme&utm_campaign=introducing-gpt-6-3-astra))
 
 ---
 
