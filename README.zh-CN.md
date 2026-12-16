@@ -9,7 +9,7 @@
 
 本仓库由 **[ChipperAI (https://chipperai.com)](https://chipperai.com/?utm_source=github&utm_medium=readme-zh&utm_campaign=brand)** 每日自动同步更新，专为国内 AI 编程与 Agent 开发者提供**开源防坑工具、实时透明价格数据集与零出错 IDE 配置模板**：
 
-- **全量 451 个已审计活跃模型实时价格**：覆盖按量 Token（292 个）与按次固定价视频/生图（159 个），自动隔离 **25 个上游未定价 `$60/1M` 陷阱模型** → [`data/pricing-451-models.json`](./data/pricing-451-models.json) / [`data/pricing-table.md`](./data/pricing-table.md)
+- **全量 451 个已核验活跃模型实时价格**：覆盖按量 Token（292 个）与按次固定价视频/生图（159 个），支持美元/人民币双币种展示 → [`data/pricing-451-models.json`](./data/pricing-451-models.json) / [`data/pricing-table.md`](./data/pricing-table.md)
 - **开源反 Token 注水审计脚本（MIT 协议，零依赖）**：[`tools/audit_relay_inflation.py`](./tools/audit_relay_inflation.py)，支持对**任意** OpenAI / Anthropic 中转站实测延迟、检测是否偷改 `CompletionRatio` 或暗箱注水
 - **主流编程工具 10 秒防坑配置**：彻底避开 Claude Code 双 `/v1/v1` 404 报错，覆盖 **Claude Code CLI、Cursor、Cline、Roo Code、Cherry Studio、Dify、n8n、MCP** → [`configs/`](./configs/)
 - **完整 34 端点 OpenAPI 3.1 规范**：覆盖 OpenAI、Anthropic 原生、Gemini 原生 `v1beta`、Midjourney、Veo 3.1、Sora 2、Kling、TTS/Whisper、Suno 与 Embeddings/Rerank → [`openapi/chipperai-openapi-3.1.json`](./openapi/chipperai-openapi-3.1.json)
@@ -35,24 +35,24 @@ python3 tools/audit_relay_inflation.py \
 
 ## 二、热门旗舰实时透明价快照（更新于 `2026-12-16`）
 
-坚持 **1 USD = ¥7.00 透明汇率** + 上游真实倍率 1:1 映射，公开分组直降：`default`（0.25x = 官方 2.5 折）、`vip`（0.20x = 2.0 折）、`svip`（0.15x = 1.5 折）。按次模型强制优先命中 `ModelPrice` 绝不穿仓。
+坚持 **1 USD = ¥7.00 透明汇率** + 官方标准倍率严格对齐，公开分组直降：`default`（0.25x = 官方 2.5 折）、`vip`（0.20x = 官方 2.0 折）、企业大客户按量定制。按次模型强制采用固定 `ModelPrice` 封顶计费。
 
-| 模型 ID | 独立故障隔离渠道 | 计费模式 | 官方 1:7 原价 | `default` (2.5折) | `svip` (1.5折) |
+| 模型 ID | 独立故障隔离集群 | 计费模式 | 官方原价 (USD) | `default` (2.5折) | `vip` (2.0折) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `claude-opus-5-5` | `claude` | 按量 Token (1M) | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
-| `claude-sonnet-4-6` | `claude` | 按量 Token (1M) | ¥21.00 / ¥105.00 | **¥5.25** / **¥26.25** | **¥3.15** / **¥15.75** |
-| `claude-haiku-4-5-20251001` | `claude` | 按量 Token (1M) | ¥7.00 / ¥35.00 | **¥1.75** / **¥8.75** | **¥1.05** / **¥5.25** |
-| `gpt-5.4` | `openai` | 按量 Token (1M) | ¥8.75 / ¥70.00 | **¥2.19** / **¥17.50** | **¥1.31** / **¥10.50** |
-| `gpt-4o` | `openai` | 按量 Token (1M) | ¥17.50 / ¥70.00 | **¥4.38** / **¥17.50** | **¥2.62** / **¥10.50** |
-| `gemini-4-argon` | `gemini` | 按量 Token (1M) | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
-| `gemini-2.5-flash` | `gemini` | 按量 Token (1M) | ¥2.10 / ¥16.80 | **¥0.53** / **¥4.20** | **¥0.32** / **¥2.52** |
-| `deepseek-v4-pro` | `deepseek` | 按量 Token (1M) | ¥21.00 / ¥42.00 | **¥5.25** / **¥10.50** | **¥3.15** / **¥6.30** |
-| `deepseek-chat` | `deepseek` | 按量 Token (1M) | ¥7.00 / ¥28.00 | **¥1.75** / **¥7.00** | **¥1.05** / **¥4.20** |
-| `grok-4.5` | `grok` | 按量 Token (1M) | ¥14.00 / ¥42.00 | **¥3.50** / **¥10.50** | **¥2.10** / **¥6.30** |
-| `o3` | `fixed_per_call` | 按次固定价 | ¥4.200 / 次 | **¥1.050** / 次 | **¥0.630** / 次 |
-| `veo3.1` | `fixed_per_call` | 按次固定价 | ¥7.000 / 次 | **¥1.750** / 次 | **¥1.050** / 次 |
-| `sora-2` | `fixed_per_call` | 按次固定价 | ¥0.700 / 次 | **¥0.175** / 次 | **¥0.105** / 次 |
-| `gpt-4o-image` | `fixed_per_call` | 按次固定价 | ¥0.280 / 次 | **¥0.070** / 次 | **¥0.042** / 次 |
+| `claude-opus-5-5` | `claude` | 按量 Token (1M) | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
+| `claude-sonnet-4-6` | `claude` | 按量 Token (1M) | $3.00 / $15.00 | **$0.75 / $3.75** (¥5.25/¥26.25) | **$0.60 / $3.00** (¥4.20/¥21.00) |
+| `claude-haiku-4-5-20251001` | `claude` | 按量 Token (1M) | $1.00 / $5.00 | **$0.25 / $1.25** (¥1.75/¥8.75) | **$0.20 / $1.00** (¥1.40/¥7.00) |
+| `gpt-5.4` | `openai` | 按量 Token (1M) | $1.25 / $10.00 | **$0.31 / $2.50** (¥2.19/¥17.50) | **$0.25 / $2.00** (¥1.75/¥14.00) |
+| `gpt-4o` | `openai` | 按量 Token (1M) | $2.50 / $10.00 | **$0.62 / $2.50** (¥4.38/¥17.50) | **$0.50 / $2.00** (¥3.50/¥14.00) |
+| `gemini-4-argon` | `gemini` | 按量 Token (1M) | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
+| `gemini-2.5-flash` | `gemini` | 按量 Token (1M) | $0.30 / $2.40 | **$0.07 / $0.60** (¥0.53/¥4.20) | **$0.06 / $0.48** (¥0.42/¥3.36) |
+| `deepseek-v4-pro` | `deepseek` | 按量 Token (1M) | $3.00 / $6.00 | **$0.75 / $1.50** (¥5.25/¥10.50) | **$0.60 / $1.20** (¥4.20/¥8.40) |
+| `deepseek-chat` | `deepseek` | 按量 Token (1M) | $1.00 / $4.00 | **$0.25 / $1.00** (¥1.75/¥7.00) | **$0.20 / $0.80** (¥1.40/¥5.60) |
+| `grok-4.5` | `grok` | 按量 Token (1M) | $2.00 / $6.00 | **$0.50 / $1.50** (¥3.50/¥10.50) | **$0.40 / $1.20** (¥2.80/¥8.40) |
+| `o3` | `fixed_per_call` | 按次固定价 | $0.600 / 次 | **$0.1500** (¥1.050) | **$0.1200** (¥0.840) |
+| `veo3.1` | `fixed_per_call` | 按次固定价 | $1.000 / 次 | **$0.2500** (¥1.750) | **$0.2000** (¥1.400) |
+| `sora-2` | `fixed_per_call` | 按次固定价 | $0.100 / 次 | **$0.0250** (¥0.175) | **$0.0200** (¥0.140) |
+| `gpt-4o-image` | `fixed_per_call` | 按次固定价 | $0.040 / 次 | **$0.0100** (¥0.070) | **$0.0080** (¥0.056) |
 
 > 查看全部 **451 个模型**：[`data/pricing-table.md`](./data/pricing-table.md) · [在线筛选模型广场](https://chipperai.com/zh/models/?utm_source=github&utm_medium=readme-zh&utm_campaign=models)
 
