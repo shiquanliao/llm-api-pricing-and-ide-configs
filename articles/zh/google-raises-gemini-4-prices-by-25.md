@@ -172,4 +172,4 @@ curl -s https://api.chipperai.com/v1/chat/completions \
 
 想进一步自动化？访问 ChipperAI Studio（`/studio/`）在线实测台，选择 `gemini-4-hydrogen` 或 `gemini-4-neon`，右侧面板实时显示每次请求的 `prompt_tokens`、`completion_tokens`、`prompt_tokens_cached` 与预估扣费，不用写代码就能对比不同模型、不同 Prompt 结构下的成本差异。
 
-涨价 25% 是既定事实，但通过分层路由、缓存优化、透明核验三管齐下，实际支出增幅可以控制在 10% 以内——甚至在优化缓存命中率后反降 15-20%。关键是别让倍率注水和汇率暗改再吃掉另外 10% 利润。
+涨价 25% 是既定事实，但通过分层路由、缓存优化、透明核验三管齐下，实际支出增幅可以控制在 10% 以内——甚至在优化缓存命中率后反降 15-20%。关键是别让倍率注水和汇率暗改再吃掉另外 10% 预算。
