@@ -8,16 +8,15 @@
 </p>
 
 <p align="center">
-  <img alt="Audited Models" src="https://img.shields.io/badge/Audited%20Models-451-10b981?style=flat-square">
+  <img alt="Verified Models" src="https://img.shields.io/badge/Verified%20Models-451-10b981?style=flat-square">
   <img alt="Live Endpoints" src="https://img.shields.io/badge/OpenAPI%203.1-34%20Endpoints-6366f1?style=flat-square">
   <img alt="Transparent Settlement" src="https://img.shields.io/badge/Settlement-1%20USD%20%3D%20%C2%A57.00-3b82f6?style=flat-square">
-  <img alt="Quarantined Traps" src="https://img.shields.io/badge/%2460%20Traps%20Isolated-25-f59e0b?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-slate?style=flat-square">
 </p>
 
 A daily auto-synchronized open-source developer hub maintained by **[ChipperAI](https://chipperai.com/?utm_source=github&utm_medium=readme&utm_campaign=brand)**:
 
-- **Live Audited Dataset**: **451 active models** (292 token-billed + 159 fixed per-call video/image/reasoning) with **25 unpriced `$60` fallback-30 traps automatically isolated** — [`data/pricing-451-models.json`](./data/pricing-451-models.json) & [`data/pricing-table.md`](./data/pricing-table.md).
+- **Live Verified Dataset**: **451 active models** (292 token-billed + 159 fixed per-call video/image/reasoning) — [`data/pricing-451-models.json`](./data/pricing-451-models.json) & [`data/pricing-table.md`](./data/pricing-table.md).
 - **Standalone Anti-Token-Inflation Auditor CLI (MIT)**: Zero-dependency Python script [`tools/audit_relay_inflation.py`](./tools/audit_relay_inflation.py) to benchmark TTFT and mathematically detect hidden `CompletionRatio` markups on **any** OpenAI or Anthropic relay.
 - **Zero-Pitfall IDE & SDK Configs**: Copy-ready setups for **Claude Code CLI** (prevents `/v1/v1/messages` 404), **Cursor**, **Cline**, **Roo Code**, **Cherry Studio**, **Dify**, **n8n**, **MCP**, Python & Node.js — [`configs/`](./configs/).
 - **Full 34-Endpoint OpenAPI 3.1 Spec**: Import straight into Apidog / Apifox / Postman / Scalar — [`openapi/chipperai-openapi-3.1.json`](./openapi/chipperai-openapi-3.1.json).
@@ -45,24 +44,24 @@ Prefer a browser UI with zero signup? Use our live **[Token Inflation Checker](h
 
 ## 2. Live Flagship Pricing Snapshot (Updated `2026-12-16`)
 
-All prices use transparent `1 USD = ¥7.00` settlement with exact 1:1 upstream ratios (`default = 0.25x` = 75% off official; `vip = 0.20x` = 80% off; `svip = 0.15x` = 85% off). Video/image/o3 models strictly enforce fixed `ModelPrice` so bills never spike.
+All prices use transparent `1 USD = ¥7.00` settlement aligned strictly with official ratios (`default = 0.25x` = 75% off official; `vip = 0.20x` = 80% off; Enterprise = Custom volume tier). Video/image/o3 models strictly enforce fixed `ModelPrice` caps.
 
-| Model ID | Isolated Channel | Billing Mode | Official 1:7 (RMB) | `default` (25%) | `svip` (15%) |
+| Model ID | Isolated Cluster | Billing Mode | Official List (USD) | `default` (25%) | `vip` (20%) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `claude-opus-5-5` | `claude` | Token / 1M | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
-| `claude-sonnet-4-6` | `claude` | Token / 1M | ¥21.00 / ¥105.00 | **¥5.25** / **¥26.25** | **¥3.15** / **¥15.75** |
-| `claude-haiku-4-5-20251001` | `claude` | Token / 1M | ¥7.00 / ¥35.00 | **¥1.75** / **¥8.75** | **¥1.05** / **¥5.25** |
-| `gpt-5.4` | `openai` | Token / 1M | ¥8.75 / ¥70.00 | **¥2.19** / **¥17.50** | **¥1.31** / **¥10.50** |
-| `gpt-4o` | `openai` | Token / 1M | ¥17.50 / ¥70.00 | **¥4.38** / **¥17.50** | **¥2.62** / **¥10.50** |
-| `gemini-4-argon` | `gemini` | Token / 1M | ¥28.00 / ¥140.00 | **¥7.00** / **¥35.00** | **¥4.20** / **¥21.00** |
-| `gemini-2.5-flash` | `gemini` | Token / 1M | ¥2.10 / ¥16.80 | **¥0.53** / **¥4.20** | **¥0.32** / **¥2.52** |
-| `deepseek-v4-pro` | `deepseek` | Token / 1M | ¥21.00 / ¥42.00 | **¥5.25** / **¥10.50** | **¥3.15** / **¥6.30** |
-| `deepseek-chat` | `deepseek` | Token / 1M | ¥7.00 / ¥28.00 | **¥1.75** / **¥7.00** | **¥1.05** / **¥4.20** |
-| `grok-4.5` | `grok` | Token / 1M | ¥14.00 / ¥42.00 | **¥3.50** / **¥10.50** | **¥2.10** / **¥6.30** |
-| `o3` | `fixed_per_call` | Fixed / Call | ¥4.200 / call | **¥1.050** / call | **¥0.630** / call |
-| `veo3.1` | `fixed_per_call` | Fixed / Call | ¥7.000 / call | **¥1.750** / call | **¥1.050** / call |
-| `sora-2` | `fixed_per_call` | Fixed / Call | ¥0.700 / call | **¥0.175** / call | **¥0.105** / call |
-| `gpt-4o-image` | `fixed_per_call` | Fixed / Call | ¥0.280 / call | **¥0.070** / call | **¥0.042** / call |
+| `claude-opus-5-5` | `claude` | Token / 1M | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
+| `claude-sonnet-4-6` | `claude` | Token / 1M | $3.00 / $15.00 | **$0.75 / $3.75** (¥5.25/¥26.25) | **$0.60 / $3.00** (¥4.20/¥21.00) |
+| `claude-haiku-4-5-20251001` | `claude` | Token / 1M | $1.00 / $5.00 | **$0.25 / $1.25** (¥1.75/¥8.75) | **$0.20 / $1.00** (¥1.40/¥7.00) |
+| `gpt-5.4` | `openai` | Token / 1M | $1.25 / $10.00 | **$0.31 / $2.50** (¥2.19/¥17.50) | **$0.25 / $2.00** (¥1.75/¥14.00) |
+| `gpt-4o` | `openai` | Token / 1M | $2.50 / $10.00 | **$0.62 / $2.50** (¥4.38/¥17.50) | **$0.50 / $2.00** (¥3.50/¥14.00) |
+| `gemini-4-argon` | `gemini` | Token / 1M | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
+| `gemini-2.5-flash` | `gemini` | Token / 1M | $0.30 / $2.40 | **$0.07 / $0.60** (¥0.53/¥4.20) | **$0.06 / $0.48** (¥0.42/¥3.36) |
+| `deepseek-v4-pro` | `deepseek` | Token / 1M | $3.00 / $6.00 | **$0.75 / $1.50** (¥5.25/¥10.50) | **$0.60 / $1.20** (¥4.20/¥8.40) |
+| `deepseek-chat` | `deepseek` | Token / 1M | $1.00 / $4.00 | **$0.25 / $1.00** (¥1.75/¥7.00) | **$0.20 / $0.80** (¥1.40/¥5.60) |
+| `grok-4.5` | `grok` | Token / 1M | $2.00 / $6.00 | **$0.50 / $1.50** (¥3.50/¥10.50) | **$0.40 / $1.20** (¥2.80/¥8.40) |
+| `o3` | `fixed_per_call` | Fixed / Call | $0.600 / call | **$0.1500** (¥1.050) | **$0.1200** (¥0.840) |
+| `veo3.1` | `fixed_per_call` | Fixed / Call | $1.000 / call | **$0.2500** (¥1.750) | **$0.2000** (¥1.400) |
+| `sora-2` | `fixed_per_call` | Fixed / Call | $0.100 / call | **$0.0250** (¥0.175) | **$0.0200** (¥0.140) |
+| `gpt-4o-image` | `fixed_per_call` | Fixed / Call | $0.040 / call | **$0.0100** (¥0.070) | **$0.0080** (¥0.056) |
 
 > View all **451 models**: [`data/pricing-table.md`](./data/pricing-table.md) · [`data/pricing-451-models.json`](./data/pricing-451-models.json) · [Live Interactive Models Plaza](https://chipperai.com/en/models/?utm_source=github&utm_medium=readme&utm_campaign=models-plaza)
 
@@ -101,7 +100,7 @@ print(resp.choices[0].message.content)
 | Resource | What It Does | Live URL |
 | :--- | :--- | :--- |
 | **Interactive API Studio (34 Endpoints)** | Test OpenAI, Claude, Gemini, Image, Video, Audio & `/api/status` live in browser | [https://chipperai.com/en/api-reference/](https://chipperai.com/en/api-reference/?utm_source=github&utm_medium=readme&utm_campaign=api-studio) |
-| **451-Model Cost Calculator** | Compare official 1:7 monthly bills vs `default` (0.25x) & `svip` (0.15x) | [https://chipperai.com/tools/cost-calculator/](https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme&utm_campaign=calc) |
+| **451-Model Cost Calculator** | Compare official USD/CNY monthly bills vs `default` (0.25x) & `vip` (0.20x) | [https://chipperai.com/tools/cost-calculator/](https://chipperai.com/tools/cost-calculator/?utm_source=github&utm_medium=readme&utm_campaign=calc) |
 | **Token Inflation Checker** | Detect hidden `CompletionRatio` or exchange-rate markups in 10 seconds | [https://chipperai.com/tools/inflation-checker/](https://chipperai.com/tools/inflation-checker/?utm_source=github&utm_medium=readme&utm_campaign=inflation) |
 | **IDE Config Generator** | Auto-generate zero-pitfall configs for Claude Code, Cursor, Cline, Cherry Studio, Dify | [https://chipperai.com/tools/config-generator/](https://chipperai.com/tools/config-generator/?utm_source=github&utm_medium=readme&utm_campaign=cfg-gen) |
 | **Apidog Public OpenAPI Docs** | Hosted OpenAPI 3.1 + `/llms.txt` + MCP reference | [https://chipperai.apidog.io/](https://chipperai.apidog.io/) |
