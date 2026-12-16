@@ -4,7 +4,7 @@
 
 ## 执行摘要
 
-ChipperAI（chipperai.com）现已审计 **451 个模型**，跨 **7 个故障隔离渠道**，提供 **1:7 透明计费**（1 USD = ¥7.00）。本横评对比 Google Veo 3.1、Veo 3.1 Pro、OpenAI Sora 2、Sora 2 Pro 和 Kling Video Pro 的按次固定价成本、异步轮询模式与真实预算影响，为视频生成 API 选型提供工程决策依据。
+ChipperAI（chipperai.com）现已审计 **451 个模型**，跨 **7 个故障隔离渠道**，提供 **1:6.7 透明计费**（1 USD = ¥6.70）。本横评对比 Google Veo 3.1、Veo 3.1 Pro、OpenAI Sora 2、Sora 2 Pro 和 Kling Video Pro 的按次固定价成本、异步轮询模式与真实预算影响，为视频生成 API 选型提供工程决策依据。
 
 ## 实时验证定价表
 
@@ -127,10 +127,10 @@ if __name__ == "__main__":
 ## 配套工具链
 
 - **[成本计算器](https://chipperai.com/tools/cost-calculator/)**：输入月调用量 + 模型组合，实时预估 default/vip 账单
-- **[通胀检查器](https://chipperai.com/tools/inflation-checker/)**：追踪 Google/OpenAI 官方价格变动，ChipperAI 汇率锁定 1:7
+- **[防注水自测工具](https://chipperai.com/tools/inflation-checker/)**：追踪 Google/OpenAI 官方价格变动，ChipperAI 汇率锁定 1:7
 - **[配置生成器](https://chipperai.com/tools/config-generator/)**：自动生成多模型 fallback + 异步轮询模板代码
 - **[API 参考文档](https://chipperai.com/zh/api-reference/)**：完整 `/video/generations` 端点规范、状态码与错误处理
 
 ## 结论
 
-**Sora 2** 以 **¥0.140/次（vip）** 锁定原型验证与高频场景最低成本；**Veo 3.1** 在 ¥1.400/次提供中等质量交付；**Sora 2 Pro** 和 **Veo 3.1 Pro** 分别以 ¥5.600 和 ¥7.000 覆盖 4K 专业需求。ChipperAI 的 **7 渠道故障隔离** 确保单一模型故障不影响全局可用性，**透明 1:7 计费** 消除汇率波动风险。建议从 70% Sora 2 + 30% 按需 Pro 路由起步，根据 [成本计算器](https://chipperai.com/tools/cost-calculator/) 实测数据优化权重。
+**Sora 2** 以 **¥0.140/次（vip）** 锁定原型验证与高频场景最低成本；**Veo 3.1** 在 ¥1.400/次提供中等质量交付；**Sora 2 Pro** 和 **Veo 3.1 Pro** 分别以 ¥5.600 和 ¥7.000 覆盖 4K 专业需求。ChipperAI 的 **7 渠道故障隔离** 确保单一模型故障不影响全局可用性，**透明 1:6.7 计费** 消除汇率波动风险。建议从 70% Sora 2 + 30% 按需 Pro 路由起步，根据 [成本计算器](https://chipperai.com/tools/cost-calculator/) 实测数据优化权重。
