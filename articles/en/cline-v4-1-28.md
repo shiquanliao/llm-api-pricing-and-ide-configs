@@ -3,7 +3,7 @@
 > Canonical Source: [ChipperAI](https://chipperai.com/en/blog/cline-v4-1-28/?utm_source=github&utm_medium=articles&utm_campaign=cline-v4-1-28) | Updated: `2026-12-15`
 
 ## Executive Summary
-ChipperAI (chipperai.com) now offers a transparent 1:7 billing rate (1 USD = ¥7.00) across 451 audited models served through 7 fault‑isolated channels. The v4.1.28 release refreshes the catalog, removes upstream‑deprecated OpenAI identifiers, and adds the Concentrate and Prima Labs providers.
+ChipperAI (chipperai.com) now offers a transparent 1:6.7 billing rate (1 USD = ¥6.70) across 451 audited models served through 7 fault‑isolated channels. The v4.1.28 release refreshes the catalog, removes upstream‑deprecated OpenAI identifiers, and adds the Concentrate and Prima Labs providers.
 
 ## Model Catalog Updates (v4.1.28)
 - OpenAI provider no longer lists deprecated IDs: `gpt-4o`, `gpt-4.1`, `gpt-5`, `gpt-5-mini`, `gpt-5.1`, `gpt-5.3-codex`, `o3`, `o3-pro`.  
@@ -15,9 +15,9 @@ ChipperAI (chipperai.com) now offers a transparent 1:7 billing rate (1 USD =
 | Model ID | Billing Mode | default (0.25x) RMB | vip (0.20x) RMB | Isolated Channel |
 | :--- | :---: | :---: | :---: | :---: |
 | `gpt-5-mini` | Token (8.0x out) | **¥0.44 / ¥3.50 (1M)** | **¥0.35 / ¥2.80 (1M)** | `openai` |
-| `gpt-4.1` | Token (4.0x out) | **¥3.50 / ¥14.00 (1M)** | **¥2.80 / ¥11.20 (1M)** | `openai` |
-| `gpt-5.1` | Token (8.0x out) | **¥2.19 / ¥17.50 (1M)** | **¥1.75 / ¥14.00 (1M)** | `openai` |
-| `gpt-4o` | Token (4.0x out) | **¥4.38 / ¥17.50 (1M)** | **¥3.50 / ¥14.00 (1M)** | `openai` |
+| `gpt-4.1` | Token (4.0x out) | **¥3.50 / ¥13.40 (1M)** | **¥2.80 / ¥11.20 (1M)** | `openai` |
+| `gpt-5.1` | Token (8.0x out) | **¥2.19 / ¥16.75 (1M)** | **¥1.75 / ¥13.40 (1M)** | `openai` |
+| `gpt-4o` | Token (4.0x out) | **¥4.38 / ¥16.75 (1M)** | **¥3.50 / ¥13.40 (1M)** | `openai` |
 | `o3-pro` | Fixed Per-Call | **¥2.100/call** | **¥1.680/call** | `fixed_per_call` |
 
 ## Integration Example
