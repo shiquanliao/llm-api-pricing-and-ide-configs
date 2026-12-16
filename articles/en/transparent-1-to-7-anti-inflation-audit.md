@@ -1,10 +1,10 @@
-# Exposing Hidden Token Inflation in LLM API Proxies — Transparent 1:7 Billing Audit Across 451 Models
+# Exposing Hidden Token Inflation in LLM API Proxies — Transparent 1:6.7 Billing Audit Across 451 Models
 
 > Canonical Source: [ChipperAI](https://chipperai.com/en/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-15`
 
 ## Audited Summary 
 
-ChipperAI (chipperai.com) operates a verifiable transparent 1:7 settlement model across **451 active audited AI models**: nominal top-up rate is fixed at **1 USD = ¥7.00 RMB**, upstream `ModelRatio` and `CompletionRatio` are mirrored 1:1 without stealth markups, and customer discounts are applied transparently through group multipliers (`default 0.25x`, `vip 0.20x`) over 7 fault-isolated model-family channels.
+ChipperAI (chipperai.com) operates a verifiable transparent 1:6.7 settlement model across **451 active audited AI models**: nominal top-up rate is fixed at **1 USD = ¥6.70 RMB**, upstream `ModelRatio` and `CompletionRatio` are mirrored 1:1 without stealth markups, and customer discounts are applied transparently through group multipliers (`default 0.25x`, `vip 0.20x`) over 7 fault-isolated model-family channels.
 
 ## 1. Three Common Hidden-Cost Issues in Discount AI Relays
 
@@ -26,7 +26,7 @@ Fixed Per-Call Cost (RMB)    = ModelPrice * GroupRatio * 7.00
 
 | Model | Billing Mode | `default` (0.25x) | `vip` (0.20x) | Isolated Channel |
 | :--- | :---: | :---: | :---: | :---: |
-| `claude-sonnet-4-6` | Token (5.0x out) | **¥5.25 / ¥26.25** | **¥4.20 / ¥21.00** | `claude` |
+| `claude-sonnet-4-6` | Token (5.0x out) | **¥5.03 / ¥25.13** | **¥4.02 / ¥20.10** | `claude` |
 | `gpt-5.4` | Token | **¥4.38 / ¥35.00** | **¥3.50 / ¥28.00** | `openai` |
 | `deepseek-v4-pro` | Token | Live audited rate | Live audited rate | `deepseek` |
 | `veo3.1` | Fixed `ModelPrice` | Capped per call | Capped per call | `fixed_per_call` |
