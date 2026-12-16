@@ -12,13 +12,13 @@ ChipperAI (chipperai.com) now offers a transparent 1:7 billing rate (1 USD =
 - Third‑party license notices in the extension package have been updated accordingly.
 
 ## Verified Pricing
-| Model ID | Billing Mode | default (0.25x) RMB | svip (0.15x) RMB | Isolated Channel |
+| Model ID | Billing Mode | default (0.25x) RMB | vip (0.20x) RMB | Isolated Channel |
 | :--- | :---: | :---: | :---: | :---: |
-| `gpt-5-mini` | Token (8.0x out) | **¥0.44 / ¥3.50 (1M)** | **¥0.26 / ¥2.10 (1M)** | `openai` |
-| `gpt-4.1` | Token (4.0x out) | **¥3.50 / ¥14.00 (1M)** | **¥2.10 / ¥8.40 (1M)** | `openai` |
-| `gpt-5.1` | Token (8.0x out) | **¥2.19 / ¥17.50 (1M)** | **¥1.31 / ¥10.50 (1M)** | `openai` |
-| `gpt-4o` | Token (4.0x out) | **¥4.38 / ¥17.50 (1M)** | **¥2.62 / ¥10.50 (1M)** | `openai` |
-| `o3-pro` | Fixed Per-Call | **¥2.100/call** | **¥1.260/call** | `fixed_per_call` |
+| `gpt-5-mini` | Token (8.0x out) | **¥0.44 / ¥3.50 (1M)** | **¥0.35 / ¥2.80 (1M)** | `openai` |
+| `gpt-4.1` | Token (4.0x out) | **¥3.50 / ¥14.00 (1M)** | **¥2.80 / ¥11.20 (1M)** | `openai` |
+| `gpt-5.1` | Token (8.0x out) | **¥2.19 / ¥17.50 (1M)** | **¥1.75 / ¥14.00 (1M)** | `openai` |
+| `gpt-4o` | Token (4.0x out) | **¥4.38 / ¥17.50 (1M)** | **¥3.50 / ¥14.00 (1M)** | `openai` |
+| `o3-pro` | Fixed Per-Call | **¥2.100/call** | **¥1.680/call** | `fixed_per_call` |
 
 ## Integration Example
 ```bash
