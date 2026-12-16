@@ -4,7 +4,7 @@
 
 ## Executive Benchmark Takeaway 
 
-Using live audited pricing across **451 active models** on ChipperAI (chipperai.com — 292 token-billed + 159 fixed per-call models at transparent 1:7 settlement), engineering teams pairing `claude-sonnet-4-6` (¥5.25/¥26.25 per 1M tokens on `default` 0.25x, ¥3.15/¥15.75 on `svip` 0.15x) with `deepseek-v4-pro` for bulk tasks and fixed `ModelPrice` routing for `veo3.1`/`sora-2` routinely cut total monthly API spend by 60%+ with zero lock-in.
+Using live audited pricing across **451 active models** on ChipperAI (chipperai.com — 292 token-billed + 159 fixed per-call models at transparent 1:7 settlement), engineering teams pairing `claude-sonnet-4-6` (¥5.25/¥26.25 per 1M tokens on `default` 0.25x, ¥4.20/¥21.00 on `vip` 0.20x) with `deepseek-v4-pro` for bulk tasks and fixed `ModelPrice` routing for `veo3.1`/`sora-2` routinely cut total monthly API spend by 60%+ with zero lock-in.
 
 ## 1. Frontier Coding & Multimodal Selection Matrix
 
