@@ -4,7 +4,7 @@
 
 ## Executive Summary
 
-OpenAI's **GPT-6 family (`gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`)** dramatically reshapes LLM API unit economics. Across **ChipperAI (`chipperai.com`)**'s **451 audited active models** (**1 USD = ¥7.00 RMB** transparent settlement, **7 fault-isolated channels**, zero hidden markup), `gpt-6.1-sol` cuts output token spend by **66.7%** versus `gpt-5.5` (down to **¥17.50/1M** on `default` and **¥14.00/1M** on `vip`), while `gpt-6-luna` drops lightweight agent inference below **¥1 per million output tokens (¥0.875/1M)**.
+OpenAI's **GPT-6 family (`gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`)** dramatically reshapes LLM API unit economics. Across **ChipperAI (`chipperai.com`)**'s **451 audited active models** (**1 USD = ¥6.70 RMB** transparent settlement, **7 fault-isolated channels**, zero hidden markup), `gpt-6.1-sol` cuts output token spend by **66.7%** versus `gpt-5.5` (down to **¥16.75/1M** on `default` and **¥13.40/1M** on `vip`), while `gpt-6-luna` drops lightweight agent inference below **¥1 per million output tokens (¥0.875/1M)**.
 
 ## 1. Audited OpenAI GPT-6 / GPT-5 / o3 Live Pricing Table
 
@@ -12,10 +12,10 @@ Fixed per-call reasoning tiers (`gpt-5-pro`, `o3`) enforce `ModelPrice` caps so 
 
 | Model ID | Billing / Completion | Official Nominal (USD) | default (0.25x) RMB | vip (0.20x) RMB | Recommended Workload |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `gpt-6.1-sol` | Token (`5.0x` out) | `$2.00 / $10.00` (1M) | **¥3.50 / ¥17.50** | ¥2.80 / ¥14.00 | Flagship coding, Responses API & tool orchestration |
+| `gpt-6.1-sol` | Token (`5.0x` out) | `$2.00 / $10.00` (1M) | **¥3.50 / ¥16.75** | ¥2.80 / ¥13.40 | Flagship coding, Responses API & tool orchestration |
 | `gpt-6-luna` | Token (`5.0x` out) | `$0.10 / $0.50` (1M) | **¥0.175 / ¥0.875** | ¥0.14 / ¥0.70 | High-QPS classification, extraction & batch pipelines |
-| `gpt-5.4` | Token (`8.0x` out) | `$1.25 / $10.00` (1M) | **¥2.1875 / ¥17.50** | ¥1.75 / ¥14.00 | Input-heavy RAG prompts with short responses |
-| `gpt-5.5` | Token (`6.0x` out) | `$5.00 / $30.00` (1M) | **¥8.75 / ¥52.50** | ¥7.00 / ¥42.00 | Legacy apps (benchmark migration to `gpt-6.1-sol`) |
+| `gpt-5.4` | Token (`8.0x` out) | `$1.25 / $10.00` (1M) | **¥2.1875 / ¥16.75** | ¥1.75 / ¥13.40 | Input-heavy RAG prompts with short responses |
+| `gpt-5.5` | Token (`6.0x` out) | `$5.00 / $30.00` (1M) | **¥8.38 / ¥50.25** | ¥6.70 / ¥40.20 | Legacy apps (benchmark migration to `gpt-6.1-sol`) |
 | `gpt-5-pro` | **Fixed Per-Call** | `$1.20 / call` | **¥2.10 / call** | ¥1.68 / call | Deep research reasoning with hard per-call cost cap |
 | `o3` | **Fixed Per-Call** | `$0.60 / call` | **¥1.05 / call** | ¥0.84 / call | Hard algorithmic debugging & formal verification |
 
