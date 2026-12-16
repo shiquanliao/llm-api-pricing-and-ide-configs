@@ -4,7 +4,7 @@
 
 ## Executive Summary
 
-For multi-file architectural refactoring, surgical code diffs, and autonomous Claude Code CLI workflows, Anthropic's Claude Opus and Sonnet series remain the developer benchmark. **ChipperAI (`chipperai.com`)** routes all Claude models over a dedicated, fault-isolated `claude` channel across its **451 audited active models** at transparent **1 USD = ¥7.00 RMB** settlement with **1:1 mirrored `CompletionRatio` (`5.0x`)** and full native `/v1/messages` + **Prompt Caching** passthrough. Notably, **`claude-opus-5-5` is 20% cheaper than `claude-opus-4-6`** and **`claude-sonnet-5-5` is 33% cheaper than `claude-sonnet-4-6`**, unlocking Opus-grade engineering at mid-tier pricing.
+For multi-file architectural refactoring, surgical code diffs, and autonomous Claude Code CLI workflows, Anthropic's Claude Opus and Sonnet series remain the developer benchmark. **ChipperAI (`chipperai.com`)** routes all Claude models over a dedicated, fault-isolated `claude` channel across its **451 audited active models** at transparent **1 USD = ¥6.70 RMB** settlement with **1:1 mirrored `CompletionRatio` (`5.0x`)** and full native `/v1/messages` + **Prompt Caching** passthrough. Notably, **`claude-opus-5-5` is 20% cheaper than `claude-opus-4-6`** and **`claude-sonnet-5-5` is 33% cheaper than `claude-sonnet-4-6`**, unlocking Opus-grade engineering at mid-tier pricing.
 
 ## 1. Audited Claude Opus 5.5 / 4.6 & Sonnet / Haiku Live Pricing Table
 
@@ -12,11 +12,11 @@ Every model below supports both native Anthropic `/v1/messages` and OpenAI `/v1/
 
 | Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | Engineering Role |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `claude-opus-5-5` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | Frontier architecture, deep refactors & concurrency audits |
-| `claude-opus-4-6` | `2.5` / `5.0x` | `$5.00 / $25.00` | **¥8.75 / ¥43.75** | ¥7.00 / ¥35.00 | Legacy 4.6 workflows (migrate to Opus 5.5 for -20% cost) |
-| `claude-sonnet-5-5` | `1.0` / `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥17.50** | ¥2.80 / ¥14.00 | Next-gen daily AI coding sweet spot |
-| `claude-sonnet-4-6` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | Proven production full-stack coding & test generation |
-| `claude-haiku-4-5-20251001` | `0.5` / `5.0x` | `$1.00 / $5.00` | **¥1.75 / ¥8.75** | ¥1.40 / ¥7.00 | Sub-agent repo indexing, commit summaries & linting |
+| `claude-opus-5-5` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥6.70 / ¥33.50** | ¥5.36 / ¥26.80 | Frontier architecture, deep refactors & concurrency audits |
+| `claude-opus-4-6` | `2.5` / `5.0x` | `$5.00 / $25.00` | **¥8.38 / ¥41.88** | ¥6.70 / ¥33.50 | Legacy 4.6 workflows (migrate to Opus 5.5 for -20% cost) |
+| `claude-sonnet-5-5` | `1.0` / `5.0x` | `$2.00 / $10.00` | **¥3.50 / ¥16.75** | ¥2.80 / ¥13.40 | Next-gen daily AI coding sweet spot |
+| `claude-sonnet-4-6` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.03 / ¥25.13** | ¥4.02 / ¥20.10 | Proven production full-stack coding & test generation |
+| `claude-haiku-4-5-20251001` | `0.5` / `5.0x` | `$1.00 / $5.00` | **¥1.68 / ¥8.38** | ¥1.34 / ¥6.70 | Sub-agent repo indexing, commit summaries & linting |
 
 ## 2. Zero-Pitfall Claude Code CLI & Native Anthropic SDK Setup
 
@@ -57,7 +57,7 @@ print(msg.content[0].text, msg.usage)
 
 ## 3. Cutting Heavy Claude Code Team Spend by 60%
 
-1. **Hybrid Tiering**: Run 80% of daily file navigation and routine coding on `claude-sonnet-5-5` (¥3.50/¥17.50) or `claude-haiku-4-5-20251001`, switching to `/model claude-opus-5-5` only for cross-service design and hard bugs.
+1. **Hybrid Tiering**: Run 80% of daily file navigation and routine coding on `claude-sonnet-5-5` (¥3.50/¥16.75) or `claude-haiku-4-5-20251001`, switching to `/model claude-opus-5-5` only for cross-service design and hard bugs.
 2. **Audit `CompletionRatio` Integrity**: Coding workloads are heavily output-weighted. Shady proxies quietly inflate Claude's `5.0x` output multiplier to `8x–10x`. Verify every real response in 10 seconds with our zero-signup [Token Inflation Checker](https://chipperai.com/tools/inflation-checker/).
 3. **Zero-Friction Upgrades**: Future Anthropic Opus/Sonnet releases onboard automatically to the isolated `claude` channel without changing your `ANTHROPIC_BASE_URL`.
 
