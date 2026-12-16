@@ -48,20 +48,20 @@ All prices use transparent `1 USD = ¥7.00` settlement aligned strictly with off
 
 | Model ID | Isolated Cluster | Billing Mode | Official List (USD) | `default` (25%) | `vip` (20%) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `claude-opus-5-5` | `claude` | Token / 1M | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
-| `claude-sonnet-4-6` | `claude` | Token / 1M | $3.00 / $15.00 | **$0.75 / $3.75** (¥5.25/¥26.25) | **$0.60 / $3.00** (¥4.20/¥21.00) |
-| `claude-haiku-4-5-20251001` | `claude` | Token / 1M | $1.00 / $5.00 | **$0.25 / $1.25** (¥1.75/¥8.75) | **$0.20 / $1.00** (¥1.40/¥7.00) |
-| `gpt-5.4` | `openai` | Token / 1M | $1.25 / $10.00 | **$0.31 / $2.50** (¥2.19/¥17.50) | **$0.25 / $2.00** (¥1.75/¥14.00) |
-| `gpt-4o` | `openai` | Token / 1M | $2.50 / $10.00 | **$0.62 / $2.50** (¥4.38/¥17.50) | **$0.50 / $2.00** (¥3.50/¥14.00) |
-| `gemini-4-argon` | `gemini` | Token / 1M | $4.00 / $20.00 | **$1.00 / $5.00** (¥7.00/¥35.00) | **$0.80 / $4.00** (¥5.60/¥28.00) |
-| `gemini-2.5-flash` | `gemini` | Token / 1M | $0.30 / $2.40 | **$0.07 / $0.60** (¥0.53/¥4.20) | **$0.06 / $0.48** (¥0.42/¥3.36) |
-| `deepseek-v4-pro` | `deepseek` | Token / 1M | $3.00 / $6.00 | **$0.75 / $1.50** (¥5.25/¥10.50) | **$0.60 / $1.20** (¥4.20/¥8.40) |
-| `deepseek-chat` | `deepseek` | Token / 1M | $1.00 / $4.00 | **$0.25 / $1.00** (¥1.75/¥7.00) | **$0.20 / $0.80** (¥1.40/¥5.60) |
-| `grok-4.5` | `grok` | Token / 1M | $2.00 / $6.00 | **$0.50 / $1.50** (¥3.50/¥10.50) | **$0.40 / $1.20** (¥2.80/¥8.40) |
-| `o3` | `fixed_per_call` | Fixed / Call | $0.600 / call | **$0.1500** (¥1.050) | **$0.1200** (¥0.840) |
-| `veo3.1` | `fixed_per_call` | Fixed / Call | $1.000 / call | **$0.2500** (¥1.750) | **$0.2000** (¥1.400) |
-| `sora-2` | `fixed_per_call` | Fixed / Call | $0.100 / call | **$0.0250** (¥0.175) | **$0.0200** (¥0.140) |
-| `gpt-4o-image` | `fixed_per_call` | Fixed / Call | $0.040 / call | **$0.0100** (¥0.070) | **$0.0080** (¥0.056) |
+| `claude-opus-5-5` | `claude` | Token / 1M | $4.00 / $20.00 | **$0.96 / $4.79** (¥6.70/¥33.50) | **$0.77 / $3.83** (¥5.36/¥26.80) |
+| `claude-sonnet-4-6` | `claude` | Token / 1M | $3.00 / $15.00 | **$0.72 / $3.59** (¥5.03/¥25.12) | **$0.57 / $2.87** (¥4.02/¥20.10) |
+| `claude-haiku-4-5-20251001` | `claude` | Token / 1M | $1.00 / $5.00 | **$0.24 / $1.20** (¥1.68/¥8.38) | **$0.19 / $0.96** (¥1.34/¥6.70) |
+| `gpt-5.4` | `openai` | Token / 1M | $1.25 / $10.00 | **$0.30 / $2.39** (¥2.09/¥16.75) | **$0.24 / $1.91** (¥1.68/¥13.40) |
+| `gpt-4o` | `openai` | Token / 1M | $2.50 / $10.00 | **$0.60 / $2.39** (¥4.19/¥16.75) | **$0.48 / $1.91** (¥3.35/¥13.40) |
+| `gemini-4-argon` | `gemini` | Token / 1M | $4.00 / $20.00 | **$0.96 / $4.79** (¥6.70/¥33.50) | **$0.77 / $3.83** (¥5.36/¥26.80) |
+| `gemini-2.5-flash` | `gemini` | Token / 1M | $0.30 / $2.40 | **$0.07 / $0.57** (¥0.50/¥4.02) | **$0.06 / $0.46** (¥0.40/¥3.22) |
+| `deepseek-v4-pro` | `deepseek` | Token / 1M | $3.00 / $6.00 | **$0.72 / $1.44** (¥5.03/¥10.05) | **$0.57 / $1.15** (¥4.02/¥8.04) |
+| `deepseek-chat` | `deepseek` | Token / 1M | $1.00 / $4.00 | **$0.24 / $0.96** (¥1.68/¥6.70) | **$0.19 / $0.77** (¥1.34/¥5.36) |
+| `grok-4.5` | `grok` | Token / 1M | $2.00 / $6.00 | **$0.48 / $1.44** (¥3.35/¥10.05) | **$0.38 / $1.15** (¥2.68/¥8.04) |
+| `o3` | `fixed_per_call` | Fixed / Call | $0.600 / call | **$0.1436** (¥1.005) | **$0.1149** (¥0.804) |
+| `veo3.1` | `fixed_per_call` | Fixed / Call | $1.000 / call | **$0.2393** (¥1.675) | **$0.1914** (¥1.340) |
+| `sora-2` | `fixed_per_call` | Fixed / Call | $0.100 / call | **$0.0239** (¥0.168) | **$0.0191** (¥0.134) |
+| `gpt-4o-image` | `fixed_per_call` | Fixed / Call | $0.040 / call | **$0.0096** (¥0.067) | **$0.0077** (¥0.054) |
 
 > View all **451 models**: [`data/pricing-table.md`](./data/pricing-table.md) · [`data/pricing-451-models.json`](./data/pricing-451-models.json) · [Live Interactive Models Plaza](https://chipperai.com/en/models/?utm_source=github&utm_medium=readme&utm_campaign=models-plaza)
 
@@ -118,6 +118,7 @@ print(resp.choices[0].message.content)
 - [Google Gemini 4 (Neon, Carbon, Hydrogen) & Gemini 3.1 Pro API Pricing, Benchmarks & Native /v1beta Guide](./articles/en/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([Live Web Guide](https://chipperai.com/en/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
 - [2026 Flagship Showdown: Gemini 4 vs GPT-6.1 Sol vs Claude Opus 5.5 — Coding, Multimodal & Transparent 1:7 Cost Benchmark](./articles/en/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark.md) · ([Live Web Guide](https://chipperai.com/en/blog/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark))
 - [OpenAI GPT-6.1 Sol, GPT-6 Luna & GPT-5.4 API Guide: 66% Price Drop, Responses API & Migration Playbook](./articles/en/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([Live Web Guide](https://chipperai.com/en/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
+- [Veo 3.1 vs Sora 2 Fixed Per-Call Video Generation API Benchmark (2026-12 Pricing & Engineering Guide)](./articles/en/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([Live Web Guide](https://chipperai.com/en/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
 
 ### 中文专栏 ([完整中文说明](./README.zh-CN.md))
 - [Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([中文原文](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
