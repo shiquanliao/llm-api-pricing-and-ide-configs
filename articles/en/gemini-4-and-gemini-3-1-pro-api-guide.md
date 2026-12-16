@@ -4,7 +4,7 @@
 
 ## Executive Summary
 
-Google's Gemini 4 lineup (`gemini-4-neon`, `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-hydrogen`) together with `gemini-3.1-pro-preview` leads the market in massive-context repository analysis and native audio/image/video reasoning. On **ChipperAI (`chipperai.com`)**, all **451 audited active models** run over **7 fault-isolated model-family channels** at transparent **1 USD = ¥7.00 RMB** settlement with **1:1 mirrored `ModelRatio` and `CompletionRatio` (zero hidden inflation)** — cutting real production bills by **75% to 85%** compared with direct official billing.
+Google's Gemini 4 lineup (`gemini-4-neon`, `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-hydrogen`) together with `gemini-3.1-pro-preview` leads the market in massive-context repository analysis and native audio/image/video reasoning. On **ChipperAI (`chipperai.com`)**, all **451 audited active models** run over **7 fault-isolated model-family channels** at transparent **1 USD = ¥6.70 RMB** settlement with **1:1 mirrored `ModelRatio` and `CompletionRatio` (zero hidden inflation)** — cutting real production bills by **75% to 85%** compared with direct official billing.
 
 ## 1. Live Audited Gemini 4 & Gemini 3.1 / 2.5 Pricing Matrix
 
@@ -12,8 +12,8 @@ All figures below are computed directly by ChipperAI's verified 1:7 pricing feed
 
 | Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | Best Fit |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `gemini-4-carbon` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | Frontier reasoning & multi-step agent planning |
-| `gemini-4-neon` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | All-round multimodal & coding workhorse |
+| `gemini-4-carbon` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥6.70 / ¥33.50** | ¥5.36 / ¥26.80 | Frontier reasoning & multi-step agent planning |
+| `gemini-4-neon` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.03 / ¥25.13** | ¥4.02 / ¥20.10 | All-round multimodal & coding workhorse |
 | `gemini-3.1-pro-preview` | `1.0` / `6.0x` | `$2.00 / $12.00` | **¥3.50 / ¥21.00** | ¥2.80 / ¥16.80 | Long-context codebase & PDF comprehension |
 | `gemini-4-hydrogen` | `0.75` / `5.0x` | `$1.50 / $7.50` | **¥2.625 / ¥13.125** | ¥2.10 / ¥10.50 | Fast structured JSON extraction & workflows |
 | `gemini-2.5-flash` | `0.15` / `8.0x` | `$0.30 / $2.40` | **¥0.525 / ¥4.20** | ¥0.42 / ¥3.36 | Sub-second classification, RAG & high-QPS routing |
