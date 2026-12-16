@@ -8,17 +8,17 @@ Google's Gemini 4 lineup (`gemini-4-neon`, `gemini-4-carbon`, `gemini-4-argon`, 
 
 ## 1. Live Audited Gemini 4 & Gemini 3.1 / 2.5 Pricing Matrix
 
-All figures below are computed directly by ChipperAI's automated `transparent_1_to_7` pricing engine (25 unpriced `$60/1M` upstream traps are automatically quarantined):
+All figures below are computed directly by ChipperAI's verified 1:7 pricing feed (every active model is strictly price-verified before listing):
 
-| Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | svip (0.15x) RMB | Best Fit |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `gemini-4-carbon` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | **¥4.20 / ¥21.00** | Frontier reasoning & multi-step agent planning |
-| `gemini-4-neon` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | **¥3.15 / ¥15.75** | All-round multimodal & coding workhorse |
-| `gemini-3.1-pro-preview` | `1.0` / `6.0x` | `$2.00 / $12.00` | **¥3.50 / ¥21.00** | ¥2.80 / ¥16.80 | **¥2.10 / ¥12.60** | Long-context codebase & PDF comprehension |
-| `gemini-4-hydrogen` | `0.75` / `5.0x` | `$1.50 / $7.50` | **¥2.625 / ¥13.125** | ¥2.10 / ¥10.50 | **¥1.575 / ¥7.875** | Fast structured JSON extraction & workflows |
-| `gemini-2.5-flash` | `0.15` / `8.0x` | `$0.30 / $2.40` | **¥0.525 / ¥4.20** | ¥0.42 / ¥3.36 | **¥0.315 / ¥2.52** | Sub-second classification, RAG & high-QPS routing |
+| Model ID | ModelRatio / Completion | Official Nominal (USD/1M) | default (0.25x) RMB | vip (0.20x) RMB | Best Fit |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `gemini-4-carbon` | `2.0` / `5.0x` | `$4.00 / $20.00` | **¥7.00 / ¥35.00** | ¥5.60 / ¥28.00 | Frontier reasoning & multi-step agent planning |
+| `gemini-4-neon` | `1.5` / `5.0x` | `$3.00 / $15.00` | **¥5.25 / ¥26.25** | ¥4.20 / ¥21.00 | All-round multimodal & coding workhorse |
+| `gemini-3.1-pro-preview` | `1.0` / `6.0x` | `$2.00 / $12.00` | **¥3.50 / ¥21.00** | ¥2.80 / ¥16.80 | Long-context codebase & PDF comprehension |
+| `gemini-4-hydrogen` | `0.75` / `5.0x` | `$1.50 / $7.50` | **¥2.625 / ¥13.125** | ¥2.10 / ¥10.50 | Fast structured JSON extraction & workflows |
+| `gemini-2.5-flash` | `0.15` / `8.0x` | `$0.30 / $2.40` | **¥0.525 / ¥4.20** | ¥0.42 / ¥3.36 | Sub-second classification, RAG & high-QPS routing |
 
-> **Cost Engineering Takeaway**: Moving from `gemini-3.1-pro-preview` (`6.0x` completion ratio) to `gemini-4-hydrogen` (`5.0x` completion ratio) lowers 1M output token costs to just **¥13.125** on `default` (or **¥7.875** on `svip`), making Gemini 4 ideal for heavy generation pipelines.
+> **Cost Engineering Takeaway**: Moving from `gemini-3.1-pro-preview` (`6.0x` completion ratio) to `gemini-4-hydrogen` (`5.0x` completion ratio) lowers 1M output token costs to just **¥13.125** on `default` (or **¥10.50** on `vip`), making Gemini 4 ideal for heavy generation pipelines.
 
 ## 2. Dual-Protocol Integration (OpenAI SDK & Native `/v1beta`)
 
