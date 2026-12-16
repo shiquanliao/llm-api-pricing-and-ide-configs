@@ -43,7 +43,7 @@ Prefer a browser UI with zero signup? Use our live **[Token Inflation Checker](h
 
 ---
 
-## 2. Live Flagship Pricing Snapshot (Updated `2026-12-15`)
+## 2. Live Flagship Pricing Snapshot (Updated `2026-12-16`)
 
 All prices use transparent `1 USD = ¥7.00` settlement with exact 1:1 upstream ratios (`default = 0.25x` = 75% off official; `vip = 0.20x` = 80% off; `svip = 0.15x` = 85% off). Video/image/o3 models strictly enforce fixed `ModelPrice` so bills never spike.
 
@@ -125,6 +125,7 @@ print(resp.choices[0].message.content)
 - [Cline v4.1.28 API 价格与接入指南（2026-12 实测与透明计费指南）](./articles/zh/cline-v4-1-28.md) · ([中文原文](https://chipperai.com/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme&utm_campaign=cline-v4-1-28))
 - [2026 旗舰编码与多模态视频模型 API 实付成本横评：Claude vs GPT-5.4 vs Gemini 4 vs DeepSeek vs Veo3.1](./articles/zh/flagship-coding-models-cost-benchmark-2026.md) · ([中文原文](https://chipperai.com/blog/flagship-coding-models-cost-benchmark-2026/?utm_source=github&utm_medium=readme&utm_campaign=flagship-coding-models-cost-benchmark-2026))
 - [拆穿 AI API 中转站“低汇率注水”套路：1:7 透明计费与 451 模型逐项审计白皮书](./articles/zh/transparent-1-to-7-anti-inflation-audit.md) · ([中文原文](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=readme&utm_campaign=transparent-1-to-7-anti-inflation-audit))
+- [Veo 3.1 vs Sora 2 视频生成 API 按次固定价终极横评（2026-12 实测与透明计费指南）](./articles/zh/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([中文原文](https://chipperai.com/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
 - [Anthropic Claude Opus 5.5 / Opus 4.6 与 Sonnet 4.6 深度评测：Claude Code 架构重构、Prompt Caching 与成本控制](./articles/zh/claude-opus-5-5-and-sonnet-4-6-api-guide.md) · ([中文原文](https://chipperai.com/blog/claude-opus-5-5-and-sonnet-4-6-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-5-and-sonnet-4-6-api-guide))
 - [Google Gemini 4（Neon / Carbon / Hydrogen）与 Gemini 3.1 Pro API 深度实测、价格拆解与原生 /v1beta 接入指南](./articles/zh/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([中文原文](https://chipperai.com/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
 - [2026 三大旗舰 API 终极横评：Gemini 4 vs GPT-6.1 Sol vs Claude Opus 5.5 编程、多模态与透明 1:7 成本对决](./articles/zh/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark.md) · ([中文原文](https://chipperai.com/blog/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark/?utm_source=github&utm_medium=readme&utm_campaign=gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark))
