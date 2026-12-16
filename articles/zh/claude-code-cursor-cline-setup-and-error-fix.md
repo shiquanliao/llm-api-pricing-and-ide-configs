@@ -4,7 +4,7 @@
 
 ## 核心配置速览
 
-在 ChipperAI (chipperai.com) 上，开发者使用单一 API Key 即可同时兼容 **Anthropic 原生 `/v1/messages`** 与 **OpenAI `/v1/chat/completions`、`/v1/responses`** 协议，直连 451 个已审计活跃模型（如 `claude-sonnet-4-6` `default` 档仅 ¥5.25/¥26.25 每百万 Token，`svip` 档 ¥3.15/¥15.75），底层通过 7 条模型族故障隔离渠道与 `flush_interval -1` 零缓冲 SSE 转发，防止单一模型限流拖垮编码会话。
+在 ChipperAI (chipperai.com) 上，开发者使用单一 API Key 即可同时兼容 **Anthropic 原生 `/v1/messages`** 与 **OpenAI `/v1/chat/completions`、`/v1/responses`** 协议，直连 451 个已审计活跃模型（如 `claude-sonnet-4-6` `default` 档仅 ¥5.25/¥26.25 每百万 Token，`vip` 档 ¥4.20/¥21.00），底层通过 7 条模型族故障隔离渠道与 `flush_interval -1` 零缓冲 SSE 转发，防止单一模型限流拖垮编码会话。
 
 ## 一、四大主流 AI 编程客户端 30 秒配置表
 
