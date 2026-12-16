@@ -32,7 +32,7 @@ const chipper = createOpenAI({
 
 const { text } = await generateText({
   model: chipper("claude-sonnet-4-6"),
-  prompt: "Explain 1:7 transparent LLM billing in two sentences.",
+  prompt: "Explain 1:6.7 transparent LLM billing in two sentences.",
 });
 console.log(text);
 ```
