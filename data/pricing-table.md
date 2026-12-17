@@ -1,6 +1,6 @@
 # Full Verified Pricing Matrix (451 Active Models)
 
-> Last synchronized: `2026-12-16` | Machine-readable JSON: [`data/pricing-451-models.json`](./pricing-451-models.json) | Live Web Explorer: [https://chipperai.com/zh/models/](https://chipperai.com/zh/models/?utm_source=github&utm_medium=dataset&utm_campaign=pricing-table)
+> Last synchronized: `2026-12-17` | Machine-readable JSON: [`data/pricing-451-models.json`](./pricing-451-models.json) | Live Web Explorer: [https://chipperai.com/zh/models/](https://chipperai.com/zh/models/?utm_source=github&utm_medium=dataset&utm_campaign=pricing-table)
 
 | Model ID | Cluster | Mode | Official List (USD) | `default` (0.25x) | `vip` (0.20x) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
