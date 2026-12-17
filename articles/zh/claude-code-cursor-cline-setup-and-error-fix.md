@@ -1,39 +1,53 @@
-# Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）
+# Claude Code、Cursor、Cline 与 Cherry Studio 接入全攻略（含 401/404/429/502/SSE 断流排障）
 
-> Canonical Source: [ChipperAI](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=articles&utm_campaign=claude-code-cursor-cline-setup-and-error-fix) | Updated: `2026-12-15`
+> Canonical Source: [ChipperAI](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=articles&utm_campaign=claude-code-cursor-cline-setup-and-error-fix) | Updated: `2026-12-17`
 
-## 核心配置速览
+## 故障现场速诊：为什么 80% 报错出在 Base URL 与缓冲
 
-在 ChipperAI (chipperai.com) 上，开发者使用单一 API Key 即可同时兼容 **Anthropic 原生 `/v1/messages`** 与 **OpenAI `/v1/chat/completions`、`/v1/responses`** 协议，直连 451 个已审计活跃模型（如 `claude-sonnet-4-6` `default` 档仅 ¥5.03/¥25.13 每百万 Token，`vip` 档 ¥4.02/¥20.10），底层通过 7 条模型族故障隔离渠道与 `flush_interval -1` 零缓冲 SSE 转发，防止单一模型限流拖垮编码会话。
+凌晨改代码时突然撞上 `404 /v1/v1/messages`、`401 Unauthorized`、`429 Too Many Requests` 或 SSE 卡死整段弹出，80% 的根因并不是模型宕机，而是协议后缀混用或本地代理开启了分片缓冲。
 
-## 一、四大主流 AI 编程客户端 30 秒配置表
+ChipperAI（`chipperai.com`）用单一 `sk-` 密钥同时透传 **Anthropic 原生 `/v1/messages`** 与 **OpenAI `/v1/chat/completions`**（451 已审计模型、1:6.7 透明结算），下面按 3 分钟排障闭环逐项定位。
 
-| 客户端 | 协议类型 | Base URL 正确写法 | 推荐主力编码模型 | 关键注意事项 |
+> [!WARNING]
+> **最高频雷区**：`ANTHROPIC_BASE_URL` 必须填 `https://chipperai.com`（**严禁加 `/v1`**）；OpenAI SDK / Cursor / Cline 则必须填 `https://chipperai.com/v1`。
+
+## 一、四大主流 AI 编程客户端 30 秒正确配置对照
+
+| 客户端 | 协议类型 | Base URL 正确写法 | 推荐主力模型 | 关键避坑点 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Claude Code CLI** | Anthropic 原生 | `https://chipperai.com`（**不要加 `/v1`**） | `claude-sonnet-4-6` / `claude-opus-5-5` | 保留原生 Prompt Caching，写大仓库省 60%+ |
-| **Cursor** | OpenAI 兼容 | `https://chipperai.com/v1` | `claude-sonnet-4-6` / `gpt-5.4` | 在 Models 中关闭未用的旧模型再 Override URL |
-| **Cline / Roo Code** | OpenAI / Anthropic | `https://chipperai.com/v1` | `claude-sonnet-4-6` / `deepseek-v4-pro` | 建议开启自动上下文压缩控制单轮 Token |
-| **Cherry Studio** | 多协议统一 | `https://chipperai.com` | 全部 451 模型自由切换 | 支持单 Key 混用对话、推理与生图/视频模型 |
+| **Claude Code CLI** | Anthropic 原生 | `https://chipperai.com`（**无 `/v1`**） | `claude-sonnet-4-6` / `claude-opus-5-5` | 保留原生 Prompt Caching，大仓库省 60%+ |
+| **Cursor** | OpenAI 兼容 | `https://chipperai.com/v1` | `claude-sonnet-4-6` / `gpt-5.4` | 开启 Override Base URL 并关掉废弃旧模型 |
+| **Cline / Roo Code** | OpenAI / Anthropic | `https://chipperai.com/v1` | `claude-sonnet-4-6` / `deepseek-v4-pro` | 开启上下文自动压缩防止单轮超预算 |
+| **Cherry Studio** | 多协议统一 | `https://chipperai.com` | 全量 451 模型自由切 | 单 Key 混用文本、推理与按次音视频模型 |
 
-### Claude Code CLI 一键环境变量配置
-
-```bash
+```bash title="claude_code_env.sh"
 export ANTHROPIC_BASE_URL="https://chipperai.com"
 export ANTHROPIC_AUTH_TOKEN="sk-your-chipperai-key"
 claude --model claude-sonnet-4-6
 ```
 
-如需把配置持久化，可写入 `~/.claude/settings.json`，或直接使用免登录 [IDE 一键配置生成器](https://chipperai.com/tools/config-generator/) 自动生成免手写 JSON。
+如需免手写 `~/.claude/settings.json` 或 Cursor/Cline 配置，可直接用 [IDE 一键配置生成器](https://chipperai.com/tools/config-generator/) 导出。
 
-## 二、高频报错 401 / 404 / 429 / 502 / SSE 断流秒级排查清单
+## 二、30 秒终端诊断命令与状态码秒查
 
-1. **`401 Unauthorized`**：检查环境变量名是否为 `ANTHROPIC_AUTH_TOKEN`（部分旧版本同时认 `ANTHROPIC_API_KEY`），确认密钥前后无换行符或多余空格，并核对令牌未过期。
-2. **`404 Not Found`（路径双 `/v1/v1/`）**：最常见坑点！Anthropic SDK 与 Claude Code 会自动附加 `/v1/messages`，因此 `ANTHROPIC_BASE_URL` 严禁带 `/v1` 尾缀；而 OpenAI SDK 则必须填写 `https://chipperai.com/v1`。
-3. **`429 Too Many Requests`**：检查是否误用了单通道小站；ChipperAI 将 Claude、OpenAI、Gemini、DeepSeek、Grok、国产开源与按次固定价拆分为 **7 条独立故障隔离渠道**，某一条上游波动不会波及其他模型族，可在 IDE 内一键平滑切换到 `gpt-5.4` 或 `deepseek-v4-pro` 继续开发。
-4. **SSE 流式卡顿或 `502 Bad Gateway`**：关闭本地不稳定代理的分片压缩，优先直连具备长连接读超时（600s）与零缓冲流式转发的网关节点。
+遇到任意报错先跑下面这条 `curl -i -N` 探针，直接看 HTTP 状态码与流式分片响应头：
 
-## 三、开发成本精算与配套工具
+```bash title="diagnose_sse.sh"
+curl -i -N "https://chipperai.com/v1/messages" \
+  -H "x-api-key: $ANTHROPIC_AUTH_TOKEN" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{"model":"claude-sonnet-4-6","max_tokens":64,"stream":true,"messages":[{"role":"user","content":"Reply OK"}]}'
+```
 
-- [IDE 一键配置生成器](https://chipperai.com/tools/config-generator/)：可视化生成 Claude Code / Cursor / Cline / Cherry Studio / Dify 配置；
-- [451 模型 Token 成本计算器](https://chipperai.com/tools/cost-calculator/)：测算每天重度编码调用 100 次的月度实付；
-- [Claude Sonnet 4.6 vs GPT-5.4 深度对比](https://chipperai.com/compare/claude-sonnet-4-6-vs-gpt-5-4/)：选择最适合当前项目的编码主力模型。
+1. **`401 Unauthorized`**：检查变量名是否为 `ANTHROPIC_AUTH_TOKEN` 或 `x-api-key`，排查末尾多余空格/换行及令牌配额是否用尽。
+2. **`404 Not Found`（双 `/v1/v1/`）**：立刻去掉 `ANTHROPIC_BASE_URL` 结尾的 `/v1`；OpenAI 路径则相反必须保留 `/v1`。
+3. **`429 Too Many Requests`**：ChipperAI 将 7 大模型族物理隔离，单厂商突发性限流不会波及其他通道，可在客户端或容错脚本里秒切 `gpt-5.4` 或 `deepseek-v4-pro`。
+4. **`502` / SSE 整段弹出**：关闭本地代理的 Gzip/响应缓冲；网关边缘已配置 `flush_interval -1` 与 `600s` 读超时。
+
+## 三、上线前防踩坑检查清单
+
+- [ ] 已核对 Anthropic 填 `https://chipperai.com`（无 `/v1`），OpenAI 填 `https://chipperai.com/v1`
+- [ ] 已执行 `curl -i -N` 确认返回 `HTTP/2 200` 且流式首字毫秒级吐出
+- [ ] 已在代码中配置主备双模型（如 `claude-sonnet-4-6` → `gpt-5.4`）防单上游 429
+- [ ] 已用 [Token 成本计算器](https://chipperai.com/tools/cost-calculator/) 与 [API 文档工作台](https://chipperai.com/zh/api-reference/) 核验额度与接口路径
