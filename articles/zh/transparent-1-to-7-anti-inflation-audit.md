@@ -1,41 +1,42 @@
 # 拆穿 AI API 中转站“低汇率注水”套路：1:6.7 透明计费与 451 模型逐项审计白皮书
 
-> Canonical Source: [ChipperAI](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-15`
+> Canonical Source: [ChipperAI](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-16`
 
-## 核心审计结论
+## 低汇率中转的账单真相：为什么表面 1:2 实际反而贵一倍
 
-ChipperAI (chipperai.com) 采用公开可复核的 透明 1:6.7 结算体系：站内充值严格按 **1 USD = ¥6.70** 锚定官方汇率，所有 **451 个活跃模型** 的 `ModelRatio` 与 `CompletionRatio` 与基准倍率 1:1 对齐，并直接通过 `default (0.25x)`、`vip (0.20x)` 公开分组折扣让利（折合官方 2.5 折至 2.0 折），确保全部 451 个上线模型均明码标价、账单可复核。
+很多开发者选 AI API 中转站时只看充值汇率，却忽略了真正决定月账单的三个乘数：**`ModelRatio`（输入倍率）、`CompletionRatio`（输出补全倍率）与实际计费 Token 数**。
 
-## 一、行业常见 3 种“隐性注水”套路拆解
+实测多家低汇率黑站后我们发现，三类隐蔽黑箱最容易让重度编码团队在不知情下多花 40%～120% 预算：
 
-在实测数十家 AI API 中转站后，我们发现低价噱头背后最容易让开发者不知情超支的 3 类黑箱机制：
+1. **偷改输出补全倍率**：宣传低汇率，却在后台把 Claude/GPT 的输出倍率从官方 `5.0x` 暗改到 `8.0x–10.0x`，编码类输出密集任务账单直接翻倍。
+2. **隐藏 Prompt 注入**：转发请求时私自拼接长段隐藏系统指令，导致极短单句输入返回 300+ `prompt_tokens`。
+3. **未定价回退与按次失控**：未配置 `ModelPrice` 的视频或重推理模型回退到默认高倍率，单次调用即可触发异常扣费。
 
-1. **暗改补全倍率（`CompletionRatio` 偷加杠杆）**：表面宣传“输入 1 元/美元”，但在后台把代码生成占比最高的输出补全倍率从官方 5x 偷改成 8x~10x。对于 Claude Code / Cursor 这类输出密集型编程场景，单日账单直接翻倍。
-2. **隐藏 Prompt / 路由注入 Token**：部分不良低价中转在转发请求时私自拼接长段隐藏系统指令，导致 `prompt_tokens` 远大于本地客户端实际发送的上下文长度，单次请求多扣 30%~80% 费用。
-3. **未明确定价倍率与按次模型失控扣费**：视频/生图/深度推理模型（如 `veo3.1`、`sora-2`、`o3`）若未优先启用 `ModelPrice` 按次固定价，或未过滤上游未定价回退条目，一次异常调用就可能扣掉几十元。
+> [!COST]
+> ChipperAI（`chipperai.com`）全量 **451 个安全活跃模型** 严格执行 **1 USD = ¥6.70** 公开汇率与 **1:1 镜像官方倍率**，让利全部放在公开可核验的 `default (0.25x / 2.5折)` 与 `vip (0.20x / 2.0折)` 折扣组里。
 
-## 二、ChipperAI 公开可复核计费公式与实付对照
+## 一、公开可复核的确定性计费公式与实付对照
 
-在 ChipperAI，任何一笔调用都可以用以下确定性公式在本地逐 Token 验算，零黑箱空间：
+在 ChipperAI 上，每一笔扣费都可以用下面三条透明公式在本地验算到小数点后三位：
 
-```text
-按量输入成本 (RMB / 1M Tokens) = 2 × ModelRatio × GroupRatio × 7.00
-按量输出成本 (RMB / 1M Tokens) = 2 × ModelRatio × CompletionRatio × GroupRatio × 7.00
-按次固定成本 (RMB / 次)        = ModelPrice × GroupRatio × 7.00
+```text title="transparent_formula.txt"
+按量输入成本 (RMB / 1M Tokens) = 2 × ModelRatio × GroupRatio × 6.70
+按量输出成本 (RMB / 1M Tokens) = 2 × ModelRatio × CompletionRatio × GroupRatio × 6.70
+按次固定成本 (RMB / 次)        = ModelPrice × GroupRatio × 6.70
 ```
 
-| 代表模型 | 计费模式 | `default` (0.25x / 2.5折) | `vip` (0.20x / 2.0折) | 故障隔离渠道 |
+| 代表模型 | 计费模式 | default (0.25x / 2.5折) | vip (0.20x / 2.0折) | 故障隔离渠道 |
 | :--- | :---: | :---: | :---: | :---: |
-| `claude-sonnet-4-6` | 按量 (补全 5.0x) | **¥5.03 / ¥25.13** | **¥4.02 / ¥20.10** | `claude` |
-| `gpt-5.4` | 按量 Token | **¥4.38 / ¥35.00** | **¥3.50 / ¥28.00** | `openai` |
-| `deepseek-v4-pro` | 按量 Token | 公开透明实时结算 | 公开透明实时结算 | `deepseek` |
-| `veo3.1` | 按次固定价 (`ModelPrice`) | 按次固定封顶 | 按次固定封顶 | `fixed_per_call` |
+| `claude-sonnet-4-6` | 按量 (补全 5.0x) | **¥5.03 / ¥25.12** | **¥4.02 / ¥20.10** | `claude` |
+| `gpt-5.4` | 按量 (补全 8.0x) | **¥2.09 / ¥16.75** | **¥1.68 / ¥13.40** | `openai` |
+| `deepseek-v4-pro` | 按量 (补全 2.0x) | **¥5.03 / ¥10.05** | **¥4.02 / ¥8.04** | `deepseek` |
+| `veo3.1` | 按次固定价 (`ModelPrice`) | **¥1.675 / 次** | **¥1.340 / 次** | `fixed_per_call` |
 
-## 三、如何 10 秒自测你正在用的中转站是否注水？
+## 二、10 秒自测你正在用的中转站是否注水
 
-你可以直接用 Python 抓取任意一次调用的 `usage` 返回体，对比本地 Token 估算与实际扣费：
+用以下极简脚本发送一句固定短指令，直接检查返回 `usage` 与后台扣费是否吻合：
 
-```python
+```python title="spot_check_inflation.py"
 from openai import OpenAI
 
 client = OpenAI(base_url="https://chipperai.com/v1", api_key="sk-your-key")
@@ -48,8 +49,10 @@ print("prompt_tokens:", resp.usage.prompt_tokens)
 print("completion_tokens:", resp.usage.completion_tokens)
 ```
 
-如果 `prompt_tokens` 在极短单句输入下异常飙升（例如超过 300+ Tokens），或者实际扣费除以总等效 Token 偏离官方比例，请立刻使用本站免登录免费工具进行核查：
+> [!WARNING]
+> 如果一句 5 个英文单词的测试返回超过 200+ `prompt_tokens`，或折算出的输出单价明显偏离官方倍率，说明该渠道大概率存在提示词注入或暗改倍率。
 
-- [AI 中转站隐性注水自测器](https://chipperai.com/tools/inflation-checker/)：一键核对实际扣费 vs 官方倍率偏差；
+立即使用免注册本地工具完成复核：
+- [防注水自测工具](https://chipperai.com/tools/inflation-checker/)：输入 `usage` 与实扣金额，10 秒验算是否存在倍率注水；
 - [451 模型 Token 成本计算器](https://chipperai.com/tools/cost-calculator/)：精准估算月度团队预算；
-- [定价审计方法论与风控说明](https://chipperai.com/zh/methodology/)：查看 7 条模型族故障隔离与零亏损审计细节。
+- [定价审计方法论与风控说明](https://chipperai.com/zh/methodology/)：查看 7 条模型族故障隔离与自动化审计细则。
