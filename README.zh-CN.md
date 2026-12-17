@@ -33,7 +33,7 @@ python3 tools/audit_relay_inflation.py \
 
 ---
 
-## 二、热门旗舰实时透明价快照（更新于 `2026-12-16`）
+## 二、热门旗舰实时透明价快照（更新于 `2026-12-17`）
 
 坚持 **1 USD = ¥6.70 透明汇率** + 官方标准倍率严格对齐，公开分组直降：`default`（0.25x = 官方 2.5 折）、`vip`（0.20x = 官方 2.0 折）、企业大客户按量定制。按次模型强制采用固定 `ModelPrice` 封顶计费。
 
@@ -84,16 +84,18 @@ claude --model claude-sonnet-4-6
 - **Apidog 国际版公开文档（含 `llms.txt` & MCP）**：[https://chipperai.apidog.io/](https://chipperai.apidog.io/)
 
 ### 最新原创技术文章（每日自动同步）
-- [Claude Code、Cursor、Cline 与 Cherry Studio 接入透明中转全攻略（含 401/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([网页版](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme-zh&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
-- [Cline v4.1.28 API 价格与接入指南（2026-12 实测与透明计费指南）](./articles/zh/cline-v4-1-28.md) · ([网页版](https://chipperai.com/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme-zh&utm_campaign=cline-v4-1-28))
+- [Claude Code、Cursor、Cline 与 Cherry Studio 接入全攻略（含 401/404/429/502/SSE 断流排障）](./articles/zh/claude-code-cursor-cline-setup-and-error-fix.md) · ([网页版](https://chipperai.com/blog/claude-code-cursor-cline-setup-and-error-fix/?utm_source=github&utm_medium=readme-zh&utm_campaign=claude-code-cursor-cline-setup-and-error-fix))
+- [Cline v4.1.28 升级适配与零踩坑配置实战：已下线模型平滑替换与透明 1:6.7 成本优化](./articles/zh/cline-v4-1-28.md) · ([网页版](https://chipperai.com/blog/cline-v4-1-28/?utm_source=github&utm_medium=readme-zh&utm_campaign=cline-v4-1-28))
 - [2026 旗舰编码与多模态视频模型 API 实付成本横评：Claude vs GPT-5.4 vs Gemini 4 vs DeepSeek vs Veo3.1](./articles/zh/flagship-coding-models-cost-benchmark-2026.md) · ([网页版](https://chipperai.com/blog/flagship-coding-models-cost-benchmark-2026/?utm_source=github&utm_medium=readme-zh&utm_campaign=flagship-coding-models-cost-benchmark-2026))
 - [拆穿 AI API 中转站“低汇率注水”套路：1:6.7 透明计费与 451 模型逐项审计白皮书](./articles/zh/transparent-1-to-7-anti-inflation-audit.md) · ([网页版](https://chipperai.com/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=readme-zh&utm_campaign=transparent-1-to-7-anti-inflation-audit))
-- [Veo 3.1 vs Sora 2 视频生成 API 按次固定价终极横评（2026-12 实测与透明计费指南）](./articles/zh/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([网页版](https://chipperai.com/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme-zh&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
-- [Anthropic Claude Opus 5.5 / Opus 4.6 与 Sonnet 4.6 深度评测：Claude Code 架构重构、Prompt Caching 与成本控制](./articles/zh/claude-opus-5-5-and-sonnet-4-6-api-guide.md) · ([网页版](https://chipperai.com/blog/claude-opus-5-5-and-sonnet-4-6-api-guide/?utm_source=github&utm_medium=readme-zh&utm_campaign=claude-opus-5-5-and-sonnet-4-6-api-guide))
-- [Google Gemini 4（Neon / Carbon / Hydrogen）与 Gemini 3.1 Pro API 深度实测、价格拆解与原生 /v1beta 接入指南](./articles/zh/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([网页版](https://chipperai.com/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme-zh&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
+- [Veo 3.1 vs Sora 2 视频生成 API 按次固定价终极横评：千次成本与异步轮询实战](./articles/zh/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark.md) · ([网页版](https://chipperai.com/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=readme-zh&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark))
+- [Anthropic Claude Opus 5.5 / Sonnet 5.5 工作流实战：Claude Code 配置、Prompt Caching 与降本 60%](./articles/zh/claude-opus-5-5-and-sonnet-4-6-api-guide.md) · ([网页版](https://chipperai.com/blog/claude-opus-5-5-and-sonnet-4-6-api-guide/?utm_source=github&utm_medium=readme-zh&utm_campaign=claude-opus-5-5-and-sonnet-4-6-api-guide))
+- [Google Gemini 4（Neon / Carbon / Hydrogen）与 Gemini 3.1 Pro API 深度实测与原生 /v1beta 接入指南](./articles/zh/gemini-4-and-gemini-3-1-pro-api-guide.md) · ([网页版](https://chipperai.com/blog/gemini-4-and-gemini-3-1-pro-api-guide/?utm_source=github&utm_medium=readme-zh&utm_campaign=gemini-4-and-gemini-3-1-pro-api-guide))
 - [2026 三大旗舰 API 终极横评：Gemini 4 vs GPT-6.1 Sol vs Claude Opus 5.5 编程、多模态与透明 1:6.7 成本对决](./articles/zh/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark.md) · ([网页版](https://chipperai.com/blog/gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark/?utm_source=github&utm_medium=readme-zh&utm_campaign=gemini-4-vs-gpt-6-1-vs-claude-opus-5-5-benchmark))
-- [Google Gemini 4 涨价 25%：月耗 5000 万 Token 团队多掏 ¥2100 的三条出路](./articles/zh/google-raises-gemini-4-prices-by-25.md) · ([网页版](https://chipperai.com/blog/google-raises-gemini-4-prices-by-25/?utm_source=github&utm_medium=readme-zh&utm_campaign=google-raises-gemini-4-prices-by-25))
+- [Google Gemini 4 涨价 25%：月耗 5000 万 Token 团队的三条零停机降本出路](./articles/zh/google-raises-gemini-4-prices-by-25.md) · ([网页版](https://chipperai.com/blog/google-raises-gemini-4-prices-by-25/?utm_source=github&utm_medium=readme-zh&utm_campaign=google-raises-gemini-4-prices-by-25))
 - [OpenAI GPT-6.1 Sol / GPT-6 Luna 与 GPT-5.4 深度拆解：新一代价格跳水、Responses API 实战与迁移指南](./articles/zh/gpt-6-1-sol-and-gpt-5-4-api-guide.md) · ([网页版](https://chipperai.com/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=readme-zh&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide))
 - [GPT-6.3 Astra 未上线前，工程团队应该用什么替代方案](./articles/zh/introducing-gpt-6-3-astra.md) · ([网页版](https://chipperai.com/blog/introducing-gpt-6-3-astra/?utm_source=github&utm_medium=readme-zh&utm_campaign=introducing-gpt-6-3-astra))
 - [GPT-6.3 Astra核心能力解析：实测边界与工程实践](./articles/zh/gpt-6-3-astra.md) · ([网页版](https://chipperai.com/blog/gpt-6-3-astra/?utm_source=github&utm_medium=readme-zh&utm_campaign=gpt-6-3-astra))
 - [Claude 烧 $200 画一张图？GPT-6.3 Astra 多模态管线实测与 ChipperAI 省钱路由](./articles/zh/gpt-6-3-astra-is-a-beast-at-video-creation-and-3d-modeling.md) · ([网页版](https://chipperai.com/blog/gpt-6-3-astra-is-a-beast-at-video-creation-and-3d-modeling/?utm_source=github&utm_medium=readme-zh&utm_campaign=gpt-6-3-astra-is-a-beast-at-video-creation-and-3d-modeling))
+- [DeepSeek-v4.1-Flash-1214 发布初评：长程 Agent 能力翻倍，但 API 账单别算错](./articles/zh/deepseek-v4-1-flash-1214.md) · ([网页版](https://chipperai.com/blog/deepseek-v4-1-flash-1214/?utm_source=github&utm_medium=readme-zh&utm_campaign=deepseek-v4-1-flash-1214))
+- [GPT-6.3 Astra 与 Claude Fable 5.2：一分差距背后的任务成本](./articles/zh/gpt-6-3-astra-is-1-point-behind-claude-fable-5-2-at-4x-lower.md) · ([网页版](https://chipperai.com/blog/gpt-6-3-astra-is-1-point-behind-claude-fable-5-2-at-4x-lower/?utm_source=github&utm_medium=readme-zh&utm_campaign=gpt-6-3-astra-is-1-point-behind-claude-fable-5-2-at-4x-lower))
