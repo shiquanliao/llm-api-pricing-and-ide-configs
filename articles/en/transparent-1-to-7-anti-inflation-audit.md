@@ -1,41 +1,42 @@
-# Exposing Hidden Token Inflation in LLM API Proxies — Transparent 1:6.7 Billing Audit Across 451 Models
+# Exposing Hidden Token Inflation in LLM API Proxies: Transparent 1:6.7 Audit Across 451 Models
 
-> Canonical Source: [ChipperAI](https://chipperai.com/en/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-15`
+> Canonical Source: [ChipperAI](https://chipperai.com/en/blog/transparent-1-to-7-anti-inflation-audit/?utm_source=github&utm_medium=articles&utm_campaign=transparent-1-to-7-anti-inflation-audit) | Updated: `2026-12-16`
 
-## Audited Summary 
+## Why Cut-Rate Exchange Relays Cost More Than Transparent 1:6.7 Billing
 
-ChipperAI (chipperai.com) operates a verifiable transparent 1:6.7 settlement model across **451 active audited AI models**: nominal top-up rate is fixed at **1 USD = ¥6.70 RMB**, upstream `ModelRatio` and `CompletionRatio` are mirrored 1:1 without stealth markups, and customer discounts are applied transparently through group multipliers (`default 0.25x`, `vip 0.20x`) over 7 fault-isolated model-family channels.
+Headline top-up exchange rates hide the three multipliers that actually govern your monthly API invoice: **`ModelRatio`**, **`CompletionRatio`**, and whether `prompt_tokens` matches what your client sent.
 
-## 1. Three Common Hidden-Cost Issues in Discount AI Relays
+Auditing cut-rate third-party proxies exposes three common billing traps:
 
-Benchmarking dozens of third-party LLM gateways reveals three recurring patterns that silently drain developer balances:
+1. **Stealth `CompletionRatio` Drift**: Advertising cheap input rates while quietly pushing output multipliers from `5.0x` to `8.0x–10.0x`, doubling real coding session bills overnight.
+2. **Hidden System-Prompt Injection**: Prepending undocumented prompt wrappers upstream so short messages bill hundreds of extra `prompt_tokens`.
+3. **Unpriced Fallback Spikes**: Missing `ModelPrice` caps on video or heavy reasoning models causing unpriced default fallbacks.
 
-1. **Altered Completion Multipliers (`CompletionRatio` Drift)**: Advertising cheap input pricing while quietly raising output ratios from 5x to 8x–10x. In Claude Code, Cursor, and Cline sessions where output tokens dominate, real bills double overnight.
-2. **Hidden System-Prompt Injection**: Some unofficial account pools inject long stealth instructions upstream, inflating `prompt_tokens` well above what the client actually transmitted.
-3. **Unverified Default Pricing & Media Runaway Bills**: Without automated guardrails, unpriced models can silently fall back to `$60/1M` tokens (`ModelRatio=30`), and video/reasoning models (`veo3.1`, `sora-2`, `o3`) billed by tokens instead of fixed `ModelPrice` can cause unpredictable spikes.
+> [!COST]
+> ChipperAI (`chipperai.com`) fixes settlement at **1 USD = ¥6.70** across all **451 active models**, mirrors official `ModelRatio` and `CompletionRatio` 1:1, and applies discounts openly via `default (0.25x)` and `vip (0.20x)`.
 
-## 2. Deterministic Billing Formula & Live Comparison
+## 1. Deterministic Billing Formula & Live Audited Rates
 
-Every ChipperAI request can be independently audited down to the exact quota unit:
+Verify any ChipperAI request locally down to the exact quota unit:
 
-```text
-Token Input Cost (RMB / 1M)  = 2 * ModelRatio * GroupRatio * 7.00
-Token Output Cost (RMB / 1M) = 2 * ModelRatio * CompletionRatio * GroupRatio * 7.00
-Fixed Per-Call Cost (RMB)    = ModelPrice * GroupRatio * 7.00
+```text title="transparent_formula.txt"
+Token Input Cost (RMB / 1M)  = 2 * ModelRatio * GroupRatio * 6.70
+Token Output Cost (RMB / 1M) = 2 * ModelRatio * CompletionRatio * GroupRatio * 6.70
+Fixed Per-Call Cost (RMB)    = ModelPrice * GroupRatio * 6.70
 ```
 
-| Model | Billing Mode | `default` (0.25x) | `vip` (0.20x) | Isolated Channel |
+| Model | Billing Mode | default (0.25x) | vip (0.20x) | Isolated Channel |
 | :--- | :---: | :---: | :---: | :---: |
-| `claude-sonnet-4-6` | Token (5.0x out) | **¥5.03 / ¥25.13** | **¥4.02 / ¥20.10** | `claude` |
-| `gpt-5.4` | Token | **¥4.38 / ¥35.00** | **¥3.50 / ¥28.00** | `openai` |
-| `deepseek-v4-pro` | Token | Live audited rate | Live audited rate | `deepseek` |
-| `veo3.1` | Fixed `ModelPrice` | Capped per call | Capped per call | `fixed_per_call` |
+| `claude-sonnet-4-6` | Token (5.0x out) | **¥5.03 / ¥25.12** | **¥4.02 / ¥20.10** | `claude` |
+| `gpt-5.4` | Token (8.0x out) | **¥2.09 / ¥16.75** | **¥1.68 / ¥13.40** | `openai` |
+| `deepseek-v4-pro` | Token (2.0x out) | **¥5.03 / ¥10.05** | **¥4.02 / ¥8.04** | `deepseek` |
+| `veo3.1` | Fixed `ModelPrice` | **¥1.675 / call** | **¥1.340 / call** | `fixed_per_call` |
 
-## 3. Audit Your Current Proxy in 10 Seconds
+## 2. Spot-Check Your Current Proxy in 10 Seconds
 
-Send a minimal deterministic prompt and inspect `usage` directly:
+Run a minimal deterministic request and inspect the raw `usage` counts directly:
 
-```python
+```python title="spot_check_inflation.py"
 from openai import OpenAI
 
 client = OpenAI(base_url="https://chipperai.com/v1", api_key="sk-your-key")
@@ -47,8 +48,10 @@ resp = client.chat.completions.create(
 print("prompt_tokens:", resp.usage.prompt_tokens, "completion_tokens:", resp.usage.completion_tokens)
 ```
 
-If `prompt_tokens` spikes abnormally on a short prompt or your balance drops faster than official ratios predict, verify immediately using our zero-signup tools:
+> [!WARNING]
+> If a 5-word prompt reports 200+ `prompt_tokens` or your effective output charge exceeds official ratios, audit your relay immediately.
 
-- [Token Inflation Checker](https://chipperai.com/tools/inflation-checker/) — detect hidden ratio drift or prompt injection;
-- [451-Model Cost Calculator](https://chipperai.com/tools/cost-calculator/) — estimate monthly savings across tiers;
-- [Audit Methodology](https://chipperai.com/zh/methodology/) — inspect our 7-channel isolation and zero-loss pricing pipeline.
+Verify locally with zero signup:
+- [Proxy Inflation Checker](https://chipperai.com/en/tools/inflation-checker/) — audit charged balance vs official ratios in browser memory;
+- [Token Cost Calculator](https://chipperai.com/en/tools/cost-calculator/) — model monthly spend across all 451 models;
+- [Pricing & Audit Methodology](https://chipperai.com/en/pricing/) — inspect our 7-channel isolation and public discount structure.
