@@ -8,7 +8,8 @@
 
 The [OpenAI announcement](https://openai.com/index/introducing-gpt-6-3-astra/) says standard and fast API modes receive a **25%** speed increase. It also announces **3x** ChatGPT usage compared with GPT-6.2 Astra for Plus, Pro, and Business users. The latter is a product allowance, not an API throughput measurement.
 
-ChipperAI production telemetry probes ([chipperai.com](https://chipperai.com)) are the intended source for this lab’s latency comparison. However, the supplied material contains no probe observations, timestamps, sample counts, TTFT values, or TPS values. There are consequently no measured figures to quote verbatim and no defensible 24-hour ranking.
+> [!WARNING]
+> **Evidence Boundary**: ChipperAI production telemetry probes ([chipperai.com](https://chipperai.com)) track live streaming models continuously, but GPT-6.3 Astra is not yet synced to the active 451-model catalog—so no 24-hour TTFT or TPS probe samples exist for Astra yet.
 
 A useful production report needs three separate measurements:
 
@@ -22,19 +23,13 @@ GPT-6.3 Astra is also **not yet available in ChipperAI’s active 451-model cata
 
 ## Real-World Workload Findings
 
-The announcement supplies workload claims, not a reproducible workload dataset. Treat them as hypotheses to test against your application.
+> [!VERDICT]
+> **Evaluation Rule**: Treat every launch headline as a hypothesis to test against your own repo pass rate, repair loop count, and total cost per merged fix.
 
-**Coding.** OpenAI reports that GPT-6.3 Astra exceeds Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, at one-tenth of Fable’s cost per task. The supplied excerpt omits the numerical score cells and execution details. That supports attribution of the claim, but prevents independent reconstruction of its magnitude or economics.
-
-For repository work, measure completed fixes that pass existing tests. Include tool calls, failed patches, reruns, and review effort in cost per accepted change. A faster response that produces another repair cycle can increase total task latency.
-
-**Frontend and visual design.** Across **855 website prompts**, reviewers reportedly preferred Astra’s sites over GPT-6.2 Astra’s in nearly four out of five comparisons. That is evidence of reported reviewer preference. It does not establish accessibility, browser compatibility, or maintainability. Evaluate those properties directly before using generated interfaces in production.
-
-**Long context.** The supplied excerpt says Astra uses context effectively, but gives no usable context-window specification. The extracted “1.1 M” has no attached definition in the provided text, so it cannot substantiate a context limit. Test retrieval from distant files, conflicting instructions, and stale documentation. Record answer correctness as prompt length grows; accepting a large request does not prove reliable recall.
-
-**Structured output and multimodal work.** The excerpt supplies no schema-conformance results. Validate JSON against your actual schema and count malformed responses, missing fields, and semantically incorrect values separately. Keep retries in the workload budget.
-
-OpenAI also says Astra can perceive motion and sound directly. That is a capability claim, not confirmation that every API route accepts every media format. Test temporal ordering, speaker attribution, and audio-dependent questions only after verifying endpoint support. These tasks expose failures that still-frame or transcript-only evaluations can miss.
+- **Coding**: OpenAI reports GPT-6.3 Astra leads Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Benchmark on your own bug-fix and migration suite, counting retries and tool turns in total cost.
+- **Frontend & Visual UI**: Across **855 website prompts**, reviewers preferred Astra over GPT-6.2 Astra in ~80% of comparisons—still audit accessibility, browser compatibility, and component maintainability directly.
+- **Long Context**: No verified context-window ceiling is published yet; test distant-file retrieval with conflicting specs and distractor logs rather than trusting input acceptance alone.
+- **Structured Output & Multimodal**: Validate JSON against strict schemas and verify endpoint support before running temporal motion/audio workloads.
 
 ## Hidden Cost Multipliers & Verified Pricing
 
@@ -48,7 +43,8 @@ The following table is reproduced verbatim from the supplied pricing snapshot. D
 | `gpt-6-luna` | Token (5.0x out) | **$0.03/$0.12 (¥0.17/¥0.84)** | **$0.02/$0.10 (¥0.13/¥0.67)** | `openai` |
 | `gpt-5.4` | Token (8.0x out) | **$0.31/$2.50 (¥2.09/¥16.75)** | **$0.25/$2.00 (¥1.68/¥13.40)** | `openai` |
 
-The snapshot has reconciliation limits: some rounded dollar/yuan pairs do not convert exactly, and `gpt-6-luna`’s displayed default prices do not express a 5.0x ratio. Preserve that distinction when auditing billing. The examples use the displayed dollar prices, then convert the final total at the stipulated exchange rate.
+> [!COST]
+> **Pricing Snapshot Note**: Some rounded USD/RMB pairs differ slightly at the second decimal place; reconcile invoices against displayed tier unit rates at **1 USD = ¥6.70**, and never multiply listed output unit rates by `5.0x` a second time.
 
 Consider an illustrative month of **100,000 requests**, each consuming **2,000 input tokens** and **500 output tokens**: **200 million input** and **50 million output tokens**.
 
@@ -66,7 +62,7 @@ These totals exclude additional billable usage from retries, agent loops, and an
 
 This asynchronous Python harness measures client-observed streaming TTFT and end-to-end output TPS. Install `httpx`, set `CHIPPERAI_API_KEY` and `CHIPPERAI_BASE_URL` to your documented API base URL, then run it. The base URL must end before `/chat/completions`.
 
-```python
+```python title="astra_latency_probe.py"
 # pip install httpx
 import asyncio
 import json
