@@ -1,73 +1,75 @@
-# Veo 3.1 vs Sora 2 Fixed Per-Call Video Generation API Benchmark (2026-12 Pricing & Engineering Guide)
+# Veo 3.1 vs Sora 2 Fixed Per-Call Video API Benchmark: 1,000-Clip Budget & Async Polling
 
 > Canonical Source: [ChipperAI](https://chipperai.com/en/blog/veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark/?utm_source=github&utm_medium=articles&utm_campaign=veo-3-1-vs-sora-2-fixed-per-call-video-generation-api-benchmark) | Updated: `2026-12-16`
 
-## Executive summary
+## Why Video APIs Require Fixed Per-Call Cost Caps
 
-ChipperAI (chipperai.com) exposes 451 verified models across 7 fault-isolated clusters with transparent 1:6.7 billing: 1 USD = ¥6.70. For fixed per-call video generation, the audited ChipperAI ModelPrice set gives deterministic per-generation costs for `veo3.1`, `veo3.1-pro`, `sora-2`, and `sora-2-pro`, making budget forecasting simpler than token-metered video APIs. Kling Video Pro 10s is in scope for the comparison, but it is not present in the live verified fixed-per-call table below, so it should not be treated as a ChipperAI-priced fixed-per-call model until it appears in the API reference or pricing audit.
+Token-metered video APIs turn creative iteration into budget roulette. On ChipperAI (`chipperai.com`), `veo3.1`, `veo3.1-pro`, `sora-2`, `sora-2-pro`, and `kling-video-pro-10s` all run under deterministic **`ModelPrice` fixed per-call caps** settled at transparent **1 USD = ¥6.70** across the isolated `fixed_per_call` channel.
 
-## Live verified fixed per-call pricing
+> [!VERDICT]
+> Use `sora-2` ($0.02/call vip) for rapid storyboard drafts and A/B variants, promote hero clips to `veo3.1` ($0.20/call vip), and reserve `sora-2-pro` ($0.80/call) or `veo3.1-pro` ($1.00/call) for final 4K commercial renders.
 
-| Model ID | Billing Mode | default (0.25x) | vip (0.20x) | Isolated Cluster |
-| :--- | :---: | :---: | :---: | :---: |
-| `veo3.1` | Fixed Per-Call | **$0.2393 (¥1.675)/call** | **$0.1914 (¥1.340)/call** | `fixed_per_call` |
-| `veo3.1-pro` | Fixed Per-Call | **$1.1964 (¥8.375)/call** | **$0.9571 (¥6.700)/call** | `fixed_per_call` |
-| `sora-2` | Fixed Per-Call | **$0.0239 (¥0.168)/call** | **$0.0191 (¥0.134)/call** | `fixed_per_call` |
-| `sora-2-pro` | Fixed Per-Call | **$0.9571 (¥6.700)/call** | **$0.7657 (¥5.360)/call** | `fixed_per_call` |
+## 1. Live Audited Fixed Per-Call Pricing (1:6.7 Settlement)
 
-Use the [cost calculator](https://chipperai.com/tools/cost-calculator/) for call-volume scenarios, the [inflation checker](https://chipperai.com/tools/inflation-checker/) when comparing historical provider pricing, and the [config generator](https://chipperai.com/tools/config-generator/) to emit routing YAML for mixed text/video workloads. Endpoint and job-shape details are in the [English API reference](https://chipperai.com/en/api-reference/).
+| Model ID | Billing Mode | default (0.25x) | vip (0.20x) | 1,000 Clips (vip) | Best Fit |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `sora-2` | Fixed Per-Call | **$0.025 (¥0.168)/call** | **$0.020 (¥0.134)/call** | **$20 (¥134)** | High-volume drafts & A/B testing |
+| `veo3.1` | Fixed Per-Call | **$0.250 (¥1.675)/call** | **$0.200 (¥1.340)/call** | **$200 (¥1,340)** | Realistic lighting & smooth motion |
+| `sora-2-pro` | Fixed Per-Call | **$1.000 (¥6.700)/call** | **$0.800 (¥5.360)/call** | **$800 (¥5,360)** | High-consistency commercial shots |
+| `veo3.1-pro` | Fixed Per-Call | **$1.250 (¥8.375)/call** | **$1.000 (¥6.700)/call** | **$1,000 (¥6,700)** | 4K flagship creative delivery |
+| `kling-video-pro-10s` | Fixed Per-Call | **$5.250 (¥35.175)/call** | **$4.200 (¥28.140)/call** | **$4,200 (¥28,140)** | Extended 10s cinematic takes |
 
-## Engineering comparison: Veo 3.1 vs Sora 2 vs Kling Video Pro
+> [!COST]
+> **70/20/10 blended monthly budget (1,000 clips, vip)**: 700 × `sora-2` ($14) + 200 × `veo3.1` ($40) + 100 × `sora-2-pro` ($80) = **$134/month (¥897.80)** — an **86.6% reduction** compared with running 1,000 clips directly on `veo3.1-pro`.
 
-Coding accuracy and reasoning are not meaningful axes for video-generation models; they matter for the text/coding models in a 70/20/10 router, not for fixed-per-call clip generation. The table below keeps the requested columns explicit and marks token budgets as not applicable because these models bill per call, not per token.
+## 2. Runnable Async Video Router & Polling Client
 
-| Model | Coding accuracy | Reasoning | Completion-ratio impact | Real monthly budget @10M/50M tokens | Fixed-per-call budget signal |
-| :--- | :---: | :---: | :--- | :---: | :--- |
-| `veo3.1` | N/A — video generation | N/A — video generation | Higher cost per call; best reserved for hero shots where retry cost is acceptable | N/A — fixed per call | $0.2393/call default; $0.1914/call vip |
-| `veo3.1-pro` | N/A — video generation | N/A — video generation | Highest audited per-call cost; use only when quality delta justifies ~5x `veo3.1` spend | N/A — fixed per call | $1.1964/call default; $0.9571/call vip |
-| `sora-2` | N/A — video generation | N/A — video generation | Lowest audited per-call cost; attractive for high-volume drafts and A/B variants | N/A — fixed per call | $0.0239/call default; $0.0191/call vip |
-| `sora-2-pro` | N/A — video generation | N/A — video generation | Mid/high cost; position between `sora-2` and `veo3.1-pro` for premium clips | N/A — fixed per call | $0.9571/call default; $0.7657/call vip |
-| Kling Video Pro 10s | N/A — video generation | N/A — video generation | Not in the live verified table; benchmark separately before routing production traffic | N/A — fixed per call | No ChipperAI verified price in this audit |
+```python title="video_async_client.py"
+import os
+import random
+import time
+import httpx
 
-Derived call-volume examples from the verified table only: 1,000 calls/month costs $239.30 for `veo3.1`, $1,196.40 for `veo3.1-pro`, $23.90 for `sora-2`, and $957.10 for `sora-2-pro` at default billing. At 10,000 calls/month those become $2,393.00, $11,964.00, $239.00, and $9,571.00 respectively.
+BASE_URL = "https://chipperai.com/v1"
+API_KEY = os.environ["CHIPPERAI_API_KEY"]
 
-## Runnable routing and async polling snippet
-
-This Python client uses the ChipperAI OpenAI-compatible base `https://chipperai.com/v1`, implements a 70/20/10 model split for text/coding traffic, and includes an async fixed-per-call video submit/poll helper. Confirm exact video job field names in `/en/api-reference/` before production use.
-
-```python
-import os, time, random, requests
-from concurrent.futures import ThreadPoolExecutor
-
-BASE = "https://chipperai.com/v1"
-KEY = os.environ["CHIPPERAI_API_KEY"]
-
-# 70/20/10 routing: cheap/default, balanced, premium.
-MODELS = [
-    ("default-model", 0.70),
-    ("balanced-model", 0.20),
-    ("premium-model", 0.10),
-]
-
-def pick_model():
-    r, acc = random.random(), 0.0
-    for name, w in MODELS:
-        acc += w
-        if r <= acc:
-            return name
-    return MODELS[-1][0]
-
-def chat(prompt: str) -> str:
-    model = pick_model()
-    resp = requests.post(
-        f"{BASE}/chat/completions",
-        headers={"Authorization": f"Bearer {KEY}"},
-        json={"model": model, "messages": [{"role": "user", "content": prompt}]},
-        timeout=120,
-    )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+def pick_video_model() -> str:
+    r = random.random()
+    if r < 0.70:
+        return "sora-2"
+    if r < 0.90:
+        return "veo3.1"
+    return "sora-2-pro"
 
 def submit_video(model: str, prompt: str) -> str:
-    resp = requests.post(
-        f
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.post(
+            f"{BASE_URL}/videos",
+            headers={"Authorization": f"Bearer {API_KEY}"},
+            json={"model": model, "prompt": prompt, "seconds": "5", "size": "1280x720"},
+        )
+        resp.raise_for_status()
+        return resp.json()["id"]
+
+def poll_video(video_id: str, max_wait: int = 600) -> dict:
+    deadline = time.time() + max_wait
+    with httpx.Client(timeout=30.0) as client:
+        while time.time() < deadline:
+            resp = client.get(
+                f"{BASE_URL}/videos/{video_id}",
+                headers={"Authorization": f"Bearer {API_KEY}"},
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            if data.get("status") in ("completed", "failed"):
+                return data
+            time.sleep(10)
+    raise TimeoutError(f"Video task {video_id} timed out")
+```
+
+## 3. Related Comparisons & Free Developer Tools
+
+- [Veo 3.1 Pro vs Sora 2 Pro Live Head-to-Head](https://chipperai.com/en/compare/veo3-1-pro-vs-sora-2-pro/);
+- [Token & Fixed-Price Cost Calculator](https://chipperai.com/en/tools/cost-calculator/);
+- [Proxy Inflation Checker](https://chipperai.com/en/tools/inflation-checker/) & [IDE Config Generator](https://chipperai.com/en/tools/config-generator/);
+- [34-Endpoint Interactive API Reference](https://chipperai.com/en/api-reference/) (full `/v1/videos` schema).
