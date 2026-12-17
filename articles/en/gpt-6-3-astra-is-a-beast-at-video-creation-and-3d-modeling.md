@@ -48,13 +48,13 @@ GPT-6.3 Astra itself is not yet synced to ChipperAI's 451-model catalog—upstre
 Point your orchestrator at `https://chipperai.com`'s OpenAI-compatible endpoint. No SDK fork required—standard `openai>=1.0` works because ChipperAI mirrors OpenAI's `/v1/chat/completions` contract across all 7 fault-isolated clusters.
 
 **`.env`** (project root):
-```bash
-CHIPPERAI_API_KEY=ca_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-CHIPPERAI_BASE_URL=https://api.chipperai.com/v1
+```bash title=".env"
+CHIPPERAI_API_KEY=sk-your-chipperai-key
+CHIPPERAI_BASE_URL=https://chipperai.com/v1
 ```
 
 **Stage 1 & 3 config** (`orchestrator_config.json`):
-```json
+```json title="orchestrator_config.json"
 {
   "reasoning_model": "gpt-6.1-sol",
   "image_gen_model": "gpt-6-luna",
@@ -67,8 +67,8 @@ CHIPPERAI_BASE_URL=https://api.chipperai.com/v1
 ```
 
 **CLI invocation** (stage 1—scene decomposition):
-```bash
-curl https://api.chipperai.com/v1/chat/completions \
+```bash title="stage1_storyboard.sh"
+curl https://chipperai.com/v1/chat/completions \
   -H "Authorization: Bearer $CHIPPERAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -83,13 +83,13 @@ curl https://api.chipperai.com/v1/chat/completions \
 ```
 
 **Stage 2 parallelization** (Python snippet using `asyncio`):
-```python
+```python title="stage2_batch.py"
 import os, asyncio, httpx
 
 async def generate_keyframe(prompt: str, idx: int):
     async with httpx.AsyncClient(timeout=60.0) as client:
         resp = await client.post(
-            "https://api.chipperai.com/v1/chat/completions",
+            "https://chipperai.com/v1/chat/completions",
             headers={"Authorization": f"Bearer {os.getenv('CHIPPERAI_API_KEY')}"},
             json={
                 "model": "gpt-6-luna",
@@ -106,8 +106,8 @@ async def batch_gen(prompts: list[str]):
 ```
 
 **Stage 3 Blender script synthesis:**
-```bash
-curl https://api.chipperai.com/v1/chat/completions \
+```bash title="stage3_blender.sh"
+curl https://chipperai.com/v1/chat/completions \
   -H "Authorization: Bearer $CHIPPERAI_API_KEY" \
   -d '{
     "model": "gpt-6.1-sol",
@@ -122,7 +122,7 @@ blender --background --python animation_script.py
 ffmpeg -framerate 24 -i render/frame_%04d.png -c:v libx264 -pix_fmt yuv420p output.mp4
 ```
 
-ChipperAI's **IDE Config Generator** (`https://chipperai.com/en/tools/config-generator/`) exports VSCode `settings.json`, Cursor `.cursorrules`, and Zed `settings.json` with the correct base URL and model picker defaults. If you're chaining models in CI (GitHub Actions, GitLab CI), store `CHIPPERAI_API_KEY` as a secret and pass `CHIPPERAI_BASE_URL` as a build arg.
+Export ready-to-paste VSCode, Cursor, and Cline snippets with the [IDE Config Generator](https://chipperai.com/en/tools/config-generator/), and store `CHIPPERAI_API_KEY` as a CI secret alongside `CHIPPERAI_BASE_URL=https://chipperai.com/v1`.
 
 ## Tuning Cost & Speed in Production
 
@@ -147,21 +147,22 @@ Astra's video synthesis is **output-token-heavy**. A 200-line Blender script at 
 3. **Cap output tokens.** Set `max_tokens=2048` for Blender scripts. Models rarely need more than 1,800 tokens for a 10-second timeline; uncapped generation sometimes produces redundant comments or debug print statements.
 4. **Use prompt caching (if implemented).** OpenAI's prompt caching isn't universally enabled, but if ChipperAI mirrors it, repeated system messages (scene setup instructions, Blender API docs) cost 90% less on subsequent calls.
 
-**Hidden cost traps:** Some aggregators inflate token counts or apply undisclosed ratio multipliers. ChipperAI's **Proxy Inflation Checker** (`https://chipperai.com/en/tools/inflation-checker/`) compares billed tokens against `tiktoken` ground truth. Run it on your first 100 requests to verify transparent 1:6.7 billing with no markup.
+> [!WARNING]
+> **Hidden Cost Trap**: Some cut-rate relays silently inflate `CompletionRatio` on output-heavy script generation. Run the client-side [Proxy Inflation Checker](https://chipperai.com/en/tools/inflation-checker/) on sample `usage` receipts to confirm transparent 1:6.7 billing with zero markup.
 
-**Speed:** Stage 1 + 3 on `gpt-6.1-sol` average 2.8s and 4.1s per request (observed p50). Stage 2 parallelization on `gpt-6-luna` completes 12 images in ~3.5s. Blender headless render (1920×1080, 24fps, 10s = 240 frames) takes 60–120s depending on scene complexity (particle systems, subsurface scattering). FFmpeg encoding adds 2–5s. **Total pipeline: 70–135s per clip.**
+**End-to-end latency**: Stage 1 + 3 on `gpt-6.1-sol` complete in ~7s total, Stage 2 parallelization on `gpt-6-luna` finishes in ~3.5s, and local Blender 1080p headless rendering + FFmpeg encoding adds 65–125s (~75–135s per clip).
 
 ## Production Lessons Learned
 
-**1. Astra's "understanding" of slop is learned aesthetic vocabulary, not creative judgment.** The pelican-on-bicycle beat exists because thousands of training examples tagged "viral rescue" or "absurdist hero" share similar narrative arcs. When Astra writes "offensively sentimental hyper-real CGI" into an image prompt, it's retrieving a cluster of CLIP-space embeddings, not experiencing irony. This matters for brand safety: if you prompt "inspirational corporate video," you might get sincere slop instead of parody. Test tone with explicit style modifiers ("satirical," "deadpan," "motivational-speaker cadence") and validate the first 20 clips manually before scaling.
+- **Guard brand tone with explicit style modifiers**: Models retrieve learned aesthetic tropes literally—validate the first 20 outputs manually before scaling automated campaigns.
+- **Lint generated Blender 4.x scripts before rendering**: Models occasionally emit deprecated `bpy.ops` kwargs (`primitive_cube_add(location=...)`). Inject a short cached Blender 4.x reference prefix and run `ast.parse()` before launching `blender --background`.
+- **Reuse anchor frames for character consistency**: Independent image calls vary facial geometry across frames; lock character continuity by compositing a single reference still as a texture-mapped plane with camera interpolation.
 
-**2. Blender code synthesis fails silently on deprecated API.** Astra (and gpt-6.1-sol) occasionally generate `bpy.ops.mesh.primitive_cube_add(location=(x,y,z))` when Blender 4.0 requires `bpy.ops.mesh.primitive_cube_add()` followed by `obj.location = (x,y,z)`. The script executes without throwing, but the cube spawns at world origin. **Mitigation:** Inject a system message with Blender 4.x API examples, or run a linter (`ast.parse()` + pattern match for known deprecated calls) before invoking `blender --background`. One team saved 18 hours of debug time by validating `bpy.ops` calls against a 300-line reference doc stored as a cached prompt prefix.
+> [!TIP]
+> **Deployment Checklist**
 
-**3. Image generation isn't frame-consistent.** Each `gpt-6-luna` call produces a different kitten face, even with identical prompts. Astra's clips work because Blender composites static PNGs as texture-mapped planes and interpolates camera motion—the kitten doesn't animate, the camera does. If you need character consistency (turnaround, lip-sync), you must either (a) generate a single reference image and reuse it across all frames with transform-only animation, or (b) fine-tune a LoRA on 15–30 stills of the same character and pass the LoRA identifier in every Stage 2 prompt. ChipperAI's catalog includes fine-tunable base models (`gpt-5.4`, `gpt-6-luna`), but LoRA hosting is self-serve—upload weights to your own S3 bucket and reference via URL in the `extra_body` field.
+- [ ] Commit generated Blender scripts with explicit model & date headers for auditability
+- [ ] Persist Stage 1 storyboard JSON traces for reproducible A/B testing
+- [ ] Verify monthly multi-stage budgets with the [Token Cost Calculator](https://chipperai.com/en/tools/cost-calculator/) and test prompts live in [ChipperAI Studio](https://chipperai.com/en/studio/)
 
-**Deployment checklist:**
-- Store Blender scripts in Git with explicit `# Generated by gpt-6.1-sol on YYYY-MM-DD` headers for auditability.
-- Log reasoning traces (Stage 1 JSON) to S3 or Postgres; they're gold for A/B testing narrative structures.
-- Run `ffmpeg -i output.mp4 -vf "select=eq(n\,0)" -vsync vfp first_frame.png` and pass it to a CLIP-based safety classifier before publishing. Models occasionally generate off-brand or NSFW stills when prompts include ambiguous adjectives like "explicit," "raw," or "unfiltered."
-
-ChipperAI tracks upstream model releases automatically; GPT-6.3 Astra will sync to the catalog once OpenAI finalizes API access. Until then, `gpt-6.1-sol` and `gpt-6-luna` deliver the same multi-stage orchestration pattern at transparent, inflation-free pricing. Verify your pipeline costs with the **Token Cost Calculator** (`https://chipperai.com/en/tools/cost-calculator/`) and explore pre-configured IDE snippets at `https://chipperai.com/en/tools/config-generator/`.
+ChipperAI tracks upstream releases automatically; until GPT-6.3 Astra syncs into the active 451-model catalog, `gpt-6.1-sol` + `gpt-6-luna` deliver the exact same orchestrated workflow today at transparent 1:6.7 pricing.
