@@ -2,30 +2,34 @@
 
 > Canonical Source: [ChipperAI](https://chipperai.com/blog/gpt-6-1-sol-and-gpt-5-4-api-guide/?utm_source=github&utm_medium=articles&utm_campaign=gpt-6-1-sol-and-gpt-5-4-api-guide) | Updated: `2026-12-16`
 
-## 核心结论与实测速览
+## GPT-6 单位经济拐点：旗舰输出砍掉 66.7%，轻量进入 1 元时代
 
-OpenAI 新一代 **GPT-6 系列（`gpt-6.1-sol`、`gpt-6-sol`、`gpt-6-luna`）** 正在彻底改写开发者 API 的单位经济模型。通过 **ChipperAI (`chipperai.com`)** 对全量 **451 个安全活跃模型**的逐项审计（**1 USD = ¥6.70 透明汇率**、**7 条独立故障隔离通道**），我们发现两个极具含金量的实付真相：其一，`gpt-6.1-sol` 在能力跃升的同时把输出实付价压到了 **¥16.75/1M Token**（`vip` 仅 **¥13.40**），比上一代 `gpt-5.5` 直降 **66.7%**；其二，轻量级 `gpt-6-luna` 输入仅 **¥0.175/1M**、输出 **¥0.875/1M**，已把高频 Agent 路由拉入「每百万 Token 不到 1 块钱」的新纪元。
+OpenAI 新一代 **GPT-6 系列（`gpt-6.1-sol`、`gpt-6-luna`）** 彻底改写了生产 API 的单位成本曲线。
 
-## 一、OpenAI GPT-6 / GPT-5 / o3 全系实付价格对照表
+基于 ChipperAI（`chipperai.com`，透明 `1 USD = ¥6.70`、7 集群隔离）对 451 活跃模型的实测审计，有两个最值得关注的硬指标直接改写了选型逻辑。
 
-下表全部依据 ChipperAI 实时审计定价库自动核算（按次重推理模型 `gpt-5-pro` 与 `o3` 采用 `ModelPrice` 按次固定封顶计费）：
+- **主力旗舰大降价**：`gpt-6.1-sol` 输出实付压到 **¥16.75/1M Token**（vip 仅 **¥13.40**），比 `gpt-5.5` 直降 **66.7%**；
+- **高频模型进 1 元时代**：`gpt-6-luna` 输入仅 **¥0.17/1M**、输出 **¥0.84/1M**，高频 Agent 路由正式跨入「每百万 Token 不到 1 元」区间。
+
+## 一、OpenAI GPT-6 / GPT-5 / o3 全系 1:6.7 实付价格对照
 
 | 模型 ID | 计费模式 / 补全倍率 | 官方名义价 (USD) | default (0.25x) 实付 | vip (0.20x) 实付 | 最佳场景 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `gpt-6.1-sol` | 按量 (`5.0x` 补全) | `$2.00 / $10.00` (1M) | **¥3.50 / ¥16.75** | ¥2.80 / ¥13.40 | 新一代全能旗舰、工具调用与复杂编码 |
-| `gpt-6-luna` | 按量 (`5.0x` 补全) | `$0.10 / $0.50` (1M) | **¥0.175 / ¥0.875** | ¥0.14 / ¥0.70 | 超高频分类、抽取、意图识别与批处理 |
-| `gpt-5.4` | 按量 (`8.0x` 补全) | `$1.25 / $10.00` (1M) | **¥2.1875 / ¥16.75** | ¥1.75 / ¥13.40 | 输入极重（RAG 长上下文）低输入成本场景 |
-| `gpt-5.5` | 按量 (`6.0x` 补全) | `$5.00 / $30.00` (1M) | **¥8.38 / ¥50.25** | ¥6.70 / ¥40.20 | 存量兼容业务（建议评估迁往 `gpt-6.1-sol`） |
-| `gpt-5-pro` | **按次固定价** | `$1.20 / 次` | **¥2.10 / 次** | ¥1.68 / 次 | 深度科研推理（单次固定封顶，成本清晰可控） |
-| `o3` | **按次固定价** | `$0.60 / 次` | **¥1.05 / 次** | ¥0.84 / 次 | 高难数学、算法竞赛与根因排错 |
+| `gpt-6.1-sol` | 按量 (`5.0x` 补全) | `$2.00 / $10.00` (1M) | **¥3.35 / ¥16.75** | **¥2.68 / ¥13.40** | 新一代全能旗舰、工具调用与复杂编码 |
+| `gpt-6-luna` | 按量 (`5.0x` 补全) | `$0.10 / $0.50` (1M) | **¥0.17 / ¥0.84** | **¥0.13 / ¥0.67** | 超高频分类、抽取、意图识别与批处理 |
+| `gpt-5.4` | 按量 (`8.0x` 补全) | `$1.25 / $10.00` (1M) | **¥2.09 / ¥16.75** | **¥1.68 / ¥13.40** | 输入极重（RAG 长上下文）低输入场景 |
+| `gpt-5.5` | 按量 (`6.0x` 补全) | `$5.00 / $30.00` (1M) | **¥8.38 / ¥50.25** | **¥6.70 / ¥40.20** | 存量兼容业务（建议迁往 `gpt-6.1-sol`） |
+| `gpt-5-pro` | **按次固定价** | `$1.20 / 次` | **¥2.010 / 次** | **¥1.608 / 次** | 深度科研推理（单次固定封顶） |
+| `o3` | **按次固定价** | `$0.60 / 次` | **¥1.005 / 次** | **¥0.804 / 次** | 高难数学、算法竞赛与根因排错 |
 
-> **为什么 `CompletionRatio` 决定真实账单？** 对比 `gpt-5.4`（输入更便宜，但输出补全高达 `8.0x`）与 `gpt-6.1-sol`（补全收敛到 `5.0x`）：只要单次任务的「输出 / 输入比」高于 1:3，两者的输出单价完全打平（均为 ¥16.75/1M），但 `gpt-6.1-sol` 拥有更强的一步成码与工具编排能力。
+> [!COST]
+> **为什么 `CompletionRatio` 决定真实账单？** `gpt-5.4` 输入更低但输出补全高达 `8.0x`，而 `gpt-6.1-sol` 收窄至 `5.0x`：两者输出实付完全持平（均 ¥16.75/1M），但在代码生成与多步 Agent 任务中 `gpt-6.1-sol` 一步成码率更高。
 
 ## 二、OpenAI Responses API 与 Chat Completions 双端点实战
 
-ChipperAI 独立 `openai` 通道原生支持新版 `/v1/responses`（有状态多步推理与工具调用）和经典 `/v1/chat/completions`：
+ChipperAI 独立 `openai` 通道原生支持新版 `/v1/responses` 与经典 `/v1/chat/completions`：
 
-```python
+```python title="responses_and_luna.py"
 from openai import OpenAI
 
 client = OpenAI(
@@ -33,14 +37,14 @@ client = OpenAI(
     api_key="sk-your-chipperai-key",
 )
 
-# 1. 使用新一代 Responses API 调用 gpt-6.1-sol
+# 1. 新一代有状态 Responses API 调用 gpt-6.1-sol
 response = client.responses.create(
     model="gpt-6.1-sol",
     input="Design an idempotent webhook retry worker in Go with exponential backoff.",
 )
 print(response.output_text)
 
-# 2. 高频低成本预处理自动路由至 gpt-6-luna（每百万输出仅 ¥0.875）
+# 2. 超高频低价预处理切给 gpt-6-luna（每百万输出仅 ¥0.84）
 fast = client.chat.completions.create(
     model="gpt-6-luna",
     messages=[{"role": "user", "content": "Extract error_code and severity as JSON from: HTTP 502 upstream timeout"}],
@@ -49,14 +53,13 @@ fast = client.chat.completions.create(
 print(fast.choices[0].message.content)
 ```
 
-## 三、从 GPT-5.4 / GPT-5.5 平滑迁移至 GPT-6.1 的 3 步检查清单
+## 三、从 GPT-5 平滑迁移至 GPT-6.1 的 3 步检查清单
 
-1. **验证精确模型 ID**：先调用 `GET https://chipperai.com/v1/models` 确认当前账号可见列表（包含 `gpt-6.1-sol`、`gpt-6-luna` 以及未来新上线的 GPT-6.x 迭代型号）。
-2. **按读写比例分层路由**：将高并发路由与摘要切给 `gpt-6-luna`（省 95% 成本），主链路编码与 Agent 决策切给 `gpt-6.1-sol`，重度长思维链偶发攻坚交给按次封顶的 `o3`（¥1.05/次）。
-3. **上线前防注水验算**：实测 10 条样本请求，把 `usage.prompt_tokens`、`usage.completion_tokens` 与扣费填入 [AI 中转站防注水自测器](https://chipperai.com/tools/inflation-checker/) 逐笔核对。
+- [ ] 调用 `GET https://chipperai.com/v1/models` 核对 `gpt-6.1-sol` 与 `gpt-6-luna` 精确模型 ID
+- [ ] 按读写比例分层路由：路由与抽取切 `gpt-6-luna`（省 95%），主力编码上 `gpt-6.1-sol`，重推理用按次封顶 `o3`（¥1.005/次）
+- [ ] 用 [防注水自测工具](https://chipperai.com/tools/inflation-checker/) 抽检 10 条样本的 `usage` 扣费一致性
 
-推荐配合以下免费工具快速落地：
-- [451 模型 Token 成本计算器](https://chipperai.com/tools/cost-calculator/)
-- [IDE 一键配置生成器（Cursor / Cline / Roo Code）](https://chipperai.com/tools/config-generator/)
-- [GPT-6.1 Sol vs Claude Opus 5.5 实时单价对决](https://chipperai.com/compare/gpt-6-1-sol-vs-claude-opus-5-5/)
-- [34 端点交互式 API 调试台](https://chipperai.com/zh/api-reference/)
+延伸免费工具：
+- [451 模型 Token 成本计算器](https://chipperai.com/tools/cost-calculator/) 与 [IDE 一键配置生成器](https://chipperai.com/tools/config-generator/)；
+- [GPT-6.1 Sol vs Claude Opus 5.5 实时单价对决](https://chipperai.com/compare/gpt-6-1-sol-vs-claude-opus-5-5/)；
+- [34 端点交互式 API 工作台](https://chipperai.com/zh/api-reference/)。
