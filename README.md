@@ -42,7 +42,7 @@ Prefer a browser UI with zero signup? Use our live **[Token Inflation Checker](h
 
 ---
 
-## 2. Live Flagship Pricing Snapshot (Updated `2026-12-21`)
+## 2. Live Flagship Pricing Snapshot (Updated `2026-12-22`)
 
 All prices use transparent `1 USD = ¥6.70` settlement aligned strictly with official ratios (`default = 0.25x` = 75% off official; `vip = 0.20x` = 80% off; Enterprise = Custom volume tier). Video/image/o3 models strictly enforce fixed `ModelPrice` caps.
 
